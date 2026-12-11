@@ -1,0 +1,1967 @@
+[
+  {
+    "schemaVersion": 1,
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "scenarioId": "ciclo-completo",
+    "initialState": {
+      "tasks": [],
+      "nextId": 1
+    },
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "tasks": [],
+              "total_tasks": 0
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "  Estudar Flask　 "
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/1"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 1
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "tasks": [
+                {
+                  "id": 1,
+                  "title": "Estudar Flask",
+                  "description": "",
+                  "completed": false
+                }
+              ],
+              "total_tasks": 1
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks/0001",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "PUT",
+          "path": "/tasks/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": " Revisar Flask ",
+              "description": "  Descrição  ",
+              "completed": true
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Tarefa atualizada com sucesso"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Revisar Flask",
+              "description": "  Descrição  ",
+              "completed": true
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks/1",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "id": 1,
+              "title": "Revisar Flask",
+              "description": "  Descrição  ",
+              "completed": true
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Revisar Flask",
+              "description": "  Descrição  ",
+              "completed": true
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "DELETE",
+          "path": "/tasks/1",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Tarefa deletada com sucesso"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "tasks": [],
+              "total_tasks": 0
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks/1",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 404,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Não foi possível encontrar a atividade",
+              "code": "task_not_found"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "DELETE",
+          "path": "/tasks/1",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 404,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Não foi possível encontrar a atividade",
+              "code": "task_not_found"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Outra"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/2"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 2
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 2,
+              "title": "Outra",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 3
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "scenarioId": "ordem-e-identificadores",
+    "initialState": {
+      "tasks": [],
+      "nextId": 1
+    },
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Estudar Flask"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/1"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 1
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Outra"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/2"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 2
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            },
+            {
+              "id": 2,
+              "title": "Outra",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 3
+        }
+      },
+      {
+        "request": {
+          "method": "DELETE",
+          "path": "/tasks/1",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Tarefa deletada com sucesso"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 2,
+              "title": "Outra",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 3
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Terceira"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/3"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 3
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 2,
+              "title": "Outra",
+              "description": "",
+              "completed": false
+            },
+            {
+              "id": 3,
+              "title": "Terceira",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 4
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "tasks": [
+                {
+                  "id": 2,
+                  "title": "Outra",
+                  "description": "",
+                  "completed": false
+                },
+                {
+                  "id": 3,
+                  "title": "Terceira",
+                  "description": "",
+                  "completed": false
+                }
+              ],
+              "total_tasks": 2
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 2,
+              "title": "Outra",
+              "description": "",
+              "completed": false
+            },
+            {
+              "id": 3,
+              "title": "Terceira",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 4
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "scenarioId": "entradas-invalidas-sem-mutacao",
+    "initialState": {
+      "tasks": [],
+      "nextId": 1
+    },
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {}
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Campo obrigatório: title",
+              "code": "missing_field",
+              "field": "title"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "tasks": [],
+              "total_tasks": 0
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Estudar Flask"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/1"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 1
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "PUT",
+          "path": "/tasks/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Novo"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Campo obrigatório: description",
+              "code": "missing_field",
+              "field": "description"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "PUT",
+          "path": "/tasks/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Novo",
+              "description": "D",
+              "completed": 1
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "completed deve ser booleano",
+              "code": "invalid_type",
+              "field": "completed"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "PUT",
+          "path": "/tasks/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Novo",
+              "description": "D",
+              "completed": true,
+              "id": 1
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Campo não permitido: id",
+              "code": "field_not_allowed",
+              "field": "id"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/tasks/1",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Outra"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/2"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 2
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            },
+            {
+              "id": 2,
+              "title": "Outra",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 3
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "scenarioId": "unicode-e-limites-de-campos",
+    "initialState": {
+      "tasks": [],
+      "nextId": 1
+    },
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": " Á  😀　",
+              "description": "  D  "
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/1"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 1
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Á  😀",
+              "description": "  D  ",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/2"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 2
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Á  😀",
+              "description": "  D  ",
+              "completed": false
+            },
+            {
+              "id": 2,
+              "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completed": false
+            }
+          ],
+          "nextId": 3
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀a"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "title excede 120 pontos de código",
+              "code": "too_long",
+              "field": "title"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Á  😀",
+              "description": "  D  ",
+              "completed": false
+            },
+            {
+              "id": 2,
+              "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completed": false
+            }
+          ],
+          "nextId": 3
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "A",
+              "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "description excede 2000 pontos de código",
+              "code": "too_long",
+              "field": "description"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Á  😀",
+              "description": "  D  ",
+              "completed": false
+            },
+            {
+              "id": 2,
+              "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completed": false
+            }
+          ],
+          "nextId": 3
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"title\":\"\\ud800\"}"
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "title contém Unicode inválido",
+              "code": "invalid_unicode",
+              "field": "title"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Á  😀",
+              "description": "  D  ",
+              "completed": false
+            },
+            {
+              "id": 2,
+              "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completed": false
+            }
+          ],
+          "nextId": 3
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "scenarioId": "parsing-json",
+    "initialState": {
+      "tasks": [],
+      "nextId": 1
+    },
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"title\":"
+          }
+        },
+        "expectedResponse": {
+          "status": 400,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O corpo deve conter JSON válido em UTF-8",
+              "code": "invalid_json"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "bytes",
+            "encoding": "hex",
+            "value": "7b227469746c65223a22ff227d"
+          }
+        },
+        "expectedResponse": {
+          "status": 400,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O corpo deve conter JSON válido em UTF-8",
+              "code": "invalid_json"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"title\":\"A\",\"extra\":{\"value\":NaN}}"
+          }
+        },
+        "expectedResponse": {
+          "status": 400,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O corpo deve conter JSON válido em UTF-8",
+              "code": "invalid_json"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"title\":[1e400],\"title\":\"A\"}"
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O JSON contém um número fora do intervalo finito",
+              "code": "invalid_number"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": null
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O corpo deve ser um objeto JSON",
+              "code": "invalid_body"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"title\":false,\"title\":\"Estudar Flask\"}"
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/1"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 1
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "scenarioId": "precedencia-e-roteamento",
+    "initialState": {
+      "tasks": [],
+      "nextId": 1
+    },
+    "steps": [
+      {
+        "request": {
+          "method": "PATCH",
+          "path": "/tasks/0",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 404,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Rota não encontrada",
+              "code": "route_not_found"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "PUT",
+          "path": "/tasks/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{"
+          }
+        },
+        "expectedResponse": {
+          "status": 404,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Não foi possível encontrar a atividade",
+              "code": "task_not_found"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Estudar Flask"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/1"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 1
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "path": "/tasks/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{"
+          }
+        },
+        "expectedResponse": {
+          "status": 405,
+          "headers": {
+            "Content-Type": "application/json",
+            "Allow": "GET, HEAD, OPTIONS, PUT, DELETE"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Método não permitido",
+              "code": "method_not_allowed"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "PUT",
+          "path": "/tasks/1",
+          "headers": {
+            "Content-Type": "text/plain"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{"
+          }
+        },
+        "expectedResponse": {
+          "status": 415,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Use application/json ou application/*+json",
+              "code": "unsupported_media_type"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "PUT",
+          "path": "/tasks/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"id\":0,"
+          }
+        },
+        "expectedResponse": {
+          "status": 400,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O corpo deve conter JSON válido em UTF-8",
+              "code": "invalid_json"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": null,
+              "completed": true,
+              "id": 0,
+              "z": 0
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Campo não permitido: id",
+              "code": "field_not_allowed",
+              "field": "id"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": 0,
+              "z": 0,
+              "a": 0
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O corpo contém um campo desconhecido",
+              "code": "unknown_field",
+              "field": "a"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "HEAD",
+          "path": "/tasks/1",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      },
+      {
+        "request": {
+          "method": "OPTIONS",
+          "path": "/tasks/1",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Allow": "GET, HEAD, OPTIONS, PUT, DELETE"
+          },
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Estudar Flask",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "scenarioId": "esgotamento-de-identificadores",
+    "initialState": {
+      "tasks": [],
+      "nextId": 9007199254740991
+    },
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Última"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/9007199254740991"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 9007199254740991
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 9007199254740991,
+              "title": "Última",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": null
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Outra"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 500,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Erro interno do servidor",
+              "code": "internal_error"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 9007199254740991,
+              "title": "Última",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": null
+        }
+      },
+      {
+        "request": {
+          "method": "DELETE",
+          "path": "/tasks/9007199254740991",
+          "body": {
+            "kind": "empty"
+          }
+        },
+        "expectedResponse": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Tarefa deletada com sucesso"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": null
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "title": "Outra"
+            }
+          }
+        },
+        "expectedResponse": {
+          "status": 500,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Erro interno do servidor",
+              "code": "internal_error"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": null
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "scenarioId": "limites-de-corpo-e-profundidade",
+    "initialState": {
+      "tasks": [],
+      "nextId": 1
+    },
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "text/plain"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"title\":\"Limite\"}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               "
+          }
+        },
+        "expectedResponse": {
+          "status": 413,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O corpo excede 16384 bytes",
+              "code": "body_too_large"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"title\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],\"title\":\"Limite\"}"
+          }
+        },
+        "expectedResponse": {
+          "status": 422,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "O JSON excede a profundidade permitida",
+              "code": "invalid_body"
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [],
+          "nextId": 1
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/tasks",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "kind": "text",
+            "value": "{\"title\":\"Limite\"}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              "
+          }
+        },
+        "expectedResponse": {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json",
+            "Location": "/tasks/1"
+          },
+          "body": {
+            "kind": "json",
+            "value": {
+              "message": "Nova tarefa criada com sucesso",
+              "id": 1
+            }
+          }
+        },
+        "expectedState": {
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Limite",
+              "description": "",
+              "completed": false
+            }
+          ],
+          "nextId": 2
+        }
+      }
+    ]
+  }
+]

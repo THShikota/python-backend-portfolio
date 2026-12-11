@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProjectCase from '../../components/projects/ProjectCase.astro';
+import { projects, type Project } from '../../content/projects';
+
+export const getStaticPaths = (() => projects
+  .filter(({ slug }) => slug === 'duelo-python')
+  .map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectCase project={project} />

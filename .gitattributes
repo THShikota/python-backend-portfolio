@@ -1,0 +1,7 @@
+/tests/playgrounds/reference/calculator_contract_vectors.json -text
+/tests/playgrounds/reference/tasks_contract_vectors.json -text
+/tests/playgrounds/reference/ml_contract_vectors.json -text
+/src/lib/playgrounds/ml/models.json -text
+/src/lib/playgrounds/ml/classification.json -text
+/src/lib/playgrounds/ml/visualizations.json -text
+/tests/playgrounds/reference/classification_contract_vectors.json -text

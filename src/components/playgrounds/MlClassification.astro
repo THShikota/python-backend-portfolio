@@ -1,0 +1,70 @@
+---
+import artifact from '../../lib/playgrounds/ml/classification.json';
+import { CLASS_MODELS, DEFAULT_THRESHOLD, DOMAINS, SYNTHETIC_NOTICE } from '../../lib/playgrounds/ml/classification';
+import { SCENARIOS } from '../../lib/playgrounds/ml/contract';
+import { label, labText } from './ml-copy';
+
+const { en } = Astro.props as { en: boolean };
+const l = labText(en);
+const number = new Intl.NumberFormat(en ? 'en' : 'pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+const samples = { idade: 48, peso: 78.5, altura: 173.5 };
+---
+<p class="ml-notice">{l(SYNTHETIC_NOTICE, 'Educational experiment with entirely synthetic data. It does not represent a diagnosis, risk assessment or medical recommendation.')}</p>
+<form class="demo-card ml-class-form" data-class-form hidden novalidate>
+  <h4>{l('Classificar um perfil fictício', 'Classify a fictional profile')}</h4>
+  <div class="ml-fields">
+    <label>{l('Cenário', 'Scenario')}<select name="scenario">{SCENARIOS.map(id => <option value={id}>{label(en, id)}</option>)}</select></label>
+    <label>{l('Modelo', 'Model')}<select name="model"><option value={CLASS_MODELS[1]}>{label(en, CLASS_MODELS[1])}</option><option value={CLASS_MODELS[0]}>{label(en, CLASS_MODELS[0])}</option></select></label>
+    <label>{l('Perfil fictício', 'Fictional profile')}<select name="example"><option value="">{l('Selecionar perfil', 'Choose a profile')}</option>
+      <option value="reference">{l('Perfil de referência', 'Reference profile')}</option>
+      <option value="lower">{l('Escore baixo com sinal', 'Low score with signal')}</option>
+      <option value="upper">{l('Escore alto com sinal', 'High score with signal')}</option>
+    </select></label>
+    {Object.entries(DOMAINS).map(([key, [min, max]]) => <label>{label(en, key)}
+      <input type="number" name={key} value={samples[key as keyof typeof samples]} min={min} max={max} step={key === 'idade' ? 1 : 'any'} required aria-describedby="ml-class-domain" />
+    </label>)}
+    <label>{label(en, 'genero')}<select name="genero"><option selected>M</option><option>F</option></select></label>
+  </div>
+  <p id="ml-class-domain">{l('Domínio inclusivo do gerador: 21–79 anos, 48–124 kg, 145–201 cm e categorias F ou M.', 'Inclusive generator domain: 21–79 years, 48–124 kg, 145–201 cm and categories F or M.')}</p>
+  <fieldset class="ml-threshold">
+    <legend>{l('Limiar de classificação', 'Decision threshold')}</legend>
+    <label>{l('Controle do limiar', 'Threshold slider')}<input type="range" min="0" max="1" step="any" value={DEFAULT_THRESHOLD} name="thresholdSlider" aria-describedby="ml-threshold-help" /></label>
+    <label>{l('Valor exato (0–1)', 'Exact value (0–1)')}<input type="number" min="0" max="1" step="any" value={DEFAULT_THRESHOLD} name="threshold" required aria-describedby="ml-threshold-help" /></label>
+  </fieldset>
+  <p id="ml-threshold-help">{l('Um limiar menor torna a decisão positiva mais permissiva. Um limiar maior torna a decisão mais restritiva. A estimativa do modelo permanece igual. No empate, a regra atribui a classe positiva.', 'A lower threshold makes a positive decision more permissive. A higher threshold makes it stricter. The model estimate stays the same. An exact tie is assigned to the positive class.')}</p>
+  <p class="feedback" id="ml-class-field-error" hidden></p>
+  <div class="button-row">
+    <button type="submit" class="button button--primary">{l('Calcular probabilidade', 'Calculate probability')}</button>
+    <button type="reset" class="button button--secondary">{l('Restaurar formulário', 'Reset form')}</button>
+  </div>
+  <p class="feedback ml-live" data-class-feedback id="ml-class-feedback" role="status"></p>
+  <section class="ml-result" data-class-indicator aria-labelledby="ml-class-result-heading" hidden>
+    <h5 id="ml-class-result-heading">{l('Probabilidade estimada da classe positiva', 'Estimated probability of the positive class')}</h5>
+    <p class="ml-result-number" data-class-probability></p>
+    <div class="ml-probability" aria-hidden="true"><span></span><i></i></div>
+    <div class="ml-probability-scale"><span aria-hidden="true">0%</span><span data-class-scale></span><span aria-hidden="true">100%</span></div>
+    <p><strong>{l('Resultado', 'Result')}</strong> · <span data-class-outcome></span></p>
+    <p data-class-explanation></p>
+    <p data-class-detail hidden></p>
+    <dl class="ml-result-facts">
+      <div><dt>{l('Cenário', 'Scenario')}</dt><dd data-class-scenario></dd></div>
+      <div><dt>{l('Modelo', 'Model')}</dt><dd data-class-model></dd></div>
+      <div><dt>{l('Baseline do treino', 'Training baseline')}</dt><dd data-class-baseline></dd></div>
+    </dl>
+  </section>
+</form>
+<details class="demo-card ml-official" open>
+  <summary>{l('Resultados oficiais de classificação', 'Official classification results')}</summary>
+  <p>{l('Sem sinal, a logística não apresentou ganho robusto sobre o modelo de referência. Com sinal, o modelo aprendeu parte da relação artificial. Brier é o erro quadrático das probabilidades, em que menor é melhor.', 'Without signal, logistic regression showed no robust improvement over the baseline. With signal, it learned part of the artificial relationship. Brier is squared probability error, where lower is better.')}</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={l('Resultados de teste', 'Holdout results')}>
+    <table><caption>{l('Holdout oficial', 'Official holdout')}</caption><thead><tr>
+      <th scope="col">{l('Cenário', 'Scenario')}</th><th scope="col">{l('Modelo', 'Model')}</th>
+      <th scope="col">ROC-AUC</th><th scope="col">Average Precision</th><th scope="col">Brier Score</th>
+    </tr></thead><tbody>{SCENARIOS.flatMap(scenario => CLASS_MODELS.map(model => {
+      const metrics = artifact.scenarios[scenario].metrics[model].test;
+      return <tr><th scope="row">{label(en, scenario)}</th><td>{label(en, model)}</td>
+        {[metrics.rocAuc, metrics.averagePrecision, metrics.brier].map(value => <td><data value={value}>{number.format(value)}</data></td>)}
+      </tr>;
+    }))}</tbody></table>
+  </div>
+</details>

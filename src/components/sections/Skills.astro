@@ -1,0 +1,69 @@
+---
+import { translator, localizeContent } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ApiPlayground from '../demos/ApiPlayground.astro';
+import SqlPlayground from '../demos/SqlPlayground.astro';
+import TestingDemo from '../demos/TestingDemo.astro';
+import { sections as original_sections } from '../../content/portfolio';
+
+const sections = localizeContent(original_sections, Astro.url.pathname);
+
+const { id, label, number } = sections.skills;
+const heading = `${id}-titulo`;
+const development = ['Analisar', 'Modelar', 'Desenvolver', 'Validar', 'Entregar'].map(t);
+const layers = [
+  { name: 'routes/', description: t("Recebe requisições HTTP e prepara respostas.") },
+  { name: 'services/', description: t("Organiza os casos de uso e aplica as regras de negócio.") },
+  { name: 'models/', description: t('Representa tarefas, seus atributos e seu estado.') },
+  { name: 'repositories/', description: t('Isola a leitura e a escrita dos dados.') },
+  { name: 'tests/', description: t("Verifica comportamentos e regras com casos reproduzíveis.") },
+];
+const commits = [
+  'feat: add task endpoint',
+  'test: validate task creation',
+  'refactor: separate business logic',
+  'chore: initialize project',
+];
+---
+
+<section class="page-section skills-section" id={id} aria-labelledby={heading} tabindex="-1">
+  <Container>
+    <SectionHeading id={heading} title={label} number={number} description={t("Demonstrações usando um gerenciador fictício de tarefas.")} />
+    <ol class="development-flow" role="list" aria-label={t("Fluxo ilustrativo de desenvolvimento Backend")}>
+      {development.map((step) => <li>{step}</li>)}
+    </ol>
+    <noscript><p>{t("Ative o JavaScript para executar os simuladores e os testes locais.")}</p></noscript>
+    <div class="demo-grid">
+      <SqlPlayground />
+      <article class="demo-card">
+        <h3>{t("Programação orientada a objetos")}</h3>
+        <p>{t('A classe')} <code>Task</code> {t('mantém o estado de conclusão em um atributo interno e oferece o método')} <code>complete()</code> {t('para alterá-lo. O código Python é ilustrativo.')}</p>
+        <pre class="code-block python-code" tabindex="0" aria-label={t("Classe Task em Python")}><code lang="en"><span>class</span>{' Task:\n    '}<span>def</span>{' __init__(self, title: str):\n        self.title = title\n        self._completed = '}<span>False</span>{'\n\n    '}<span>@property</span>{'\n    '}<span>def</span>{' completed(self) -> bool:\n        '}<span>return</span>{' self._completed\n\n    '}<span>def</span>{' complete(self) -> None:\n        self._completed = '}<span>True</span></code></pre>
+      </article>
+      <ApiPlayground />
+      <TestingDemo />
+      <article class="demo-card">
+        <h3>{t("Arquitetura e organização de código")}</h3>
+        <p>{t("Estrutura conceitual para organizar uma aplicação em camadas.")}</p>
+        <div class="architecture-tree">
+          <p><code>app/</code></p>
+          {layers.map(({ name, description }) => (
+            <details>
+              <summary><code>{name}</code></summary>
+              <p>{description}</p>
+            </details>
+          ))}
+        </div>
+      </article>
+      <article class="demo-card demo-featured">
+        <h3>{t("Versionamento com Git")}</h3>
+        <p>{t("Histórico ilustrativo, do commit mais recente ao início do projeto.")}</p>
+        <ol class="commit-history" lang="en" role="list">
+          {commits.map((entry) => <li><code>{entry}</code></li>)}
+        </ol>
+      </article>
+    </div>
+  </Container>
+</section>

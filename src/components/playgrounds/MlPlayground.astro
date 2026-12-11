@@ -1,0 +1,87 @@
+---
+import { translator } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import { MODELS, SCENARIOS, validateArtifact } from '../../lib/playgrounds/ml/contract';
+import snapshot from '../../lib/playgrounds/ml/models.json';
+
+if (!validateArtifact(snapshot)) throw new Error('Invalid ML reference artifact');
+const scenarios = { 'sem-sinal': t("Sem sinal"), 'com-sinal': t("Com sinal") };
+const models = { 'linear-multivariada': t("Regressão multivariada"), 'linear-imc': t("Regressão por IMC"), 'baseline-media': t("Baseline pela média") };
+const indicators = [['r2', 'R²'], ['mae', 'MAE'], ['rmse', 'RMSE']] as const;
+const format = new Intl.NumberFormat(Astro.url.pathname.startsWith('/en/') ? 'en' : 'pt-BR', { maximumFractionDigits: 4, minimumFractionDigits: 4 });
+---
+
+<div data-ml-playground>
+  <p data-ml-fallback>{t("Use as tabelas abaixo para explorar os resultados exportados. A inferência interativa requer JavaScript.")}</p>
+  <form class="demo-card ml-form" data-ml-form hidden novalidate>
+    <h4 class="ml-form-title">{t("Inferência local")}</h4>
+    <div class="ml-fields">
+      <div><label for="ml-scenario">{t("Cenário")}</label><select id="ml-scenario" name="scenario">{SCENARIOS.map(id => <option value={id}>{scenarios[id]}</option>)}</select></div>
+      <div><label for="ml-model">{t("Modelo")}</label><select id="ml-model" name="model">{MODELS.map(id => <option value={id}>{models[id]}</option>)}</select></div>
+      <div><label for="ml-example">{t("Exemplo")}</label><select id="ml-example" name="example"><option value="">{t("Escolher um exemplo")}</option><option value="valid">{t("Entrada no domínio")}</option><option value="invalid">{t("Peso fora do domínio")}</option></select></div>
+      <div data-ml-multi><label for="ml-age">{t("Idade (anos)")}</label><input id="ml-age" name="idade" type="number" value="42" aria-describedby="ml-limits" /></div>
+      <div><label for="ml-weight">{t("Peso (kg)")}</label><input id="ml-weight" name="peso" type="number" step="any" value="78" aria-describedby="ml-limits" /></div>
+      <div><label for="ml-height">{t("Altura (cm)")}</label><input id="ml-height" name="altura" type="number" step="any" value="175" aria-describedby="ml-limits" /></div>
+      <div data-ml-multi><label for="ml-category">{t("Categoria sintética")}</label><select id="ml-category" name="genero"><option>F</option><option>M</option></select></div>
+    </div>
+    <p id="ml-limits"></p>
+    <p class="feedback" id="ml-reg-field-error" hidden></p>
+    <div class="button-row">
+      <button class="button button--primary" type="submit">{t("Calcular predição")}</button>
+      <button class="button button--secondary" type="reset">{t("Restaurar formulário")}</button>
+    </div>
+    <p class="feedback" role="status" data-ml-feedback></p>
+    <section data-ml-result class="ml-result" aria-labelledby="ml-reg-result-title" hidden>
+      <h5 id="ml-reg-result-title">{Astro.url.pathname.startsWith('/en/') ? 'Estimated synthetic index' : 'Índice sintético estimado'}</h5>
+      <p class="ml-result-number" data-ml-estimate></p>
+      <p data-ml-context></p>
+      <p>{Astro.url.pathname.startsWith('/en/') ? 'The baseline always predicts the training mean. This fictional profile has no observed outcome, so the difference from the baseline is not its prediction error.' : 'O baseline sempre prevê a média do treino. Como este perfil fictício não tem valor observado, a diferença para o baseline não representa seu erro de previsão.'}</p>
+    </section>
+    <details data-ml-precision hidden><summary>{Astro.url.pathname.startsWith('/en/') ? 'Full numerical values' : 'Valores numéricos integrais'}</summary><pre class="code-block"><code data-ml-values></code></pre></details>
+  </form>
+  <details class="demo-card ml-metrics" aria-labelledby="ml-metrics-title">
+    <summary id="ml-metrics-title">{t("Métricas do experimento")}</summary>
+    <p>{t("Sem sinal, a regressão não demonstra ganho robusto sobre a baseline. Com sinal, os modelos aprendem parte da relação artificial. R² mede a proporção explicada em relação à referência e pode ser negativo. MAE e RMSE medem erros na escala da variável-alvo.")}</p>
+    {SCENARIOS.map(id => (
+      <div class="table-scroll" tabindex="0" role="region" aria-label={scenarios[id]}>
+        <table>
+          <caption>{scenarios[id]}</caption>
+          <thead><tr><th scope="col">{t("Modelo")}</th><th scope="col">{t("Partição")}</th>{indicators.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
+          <tbody>
+            {([...MODELS, 'baseline-media'] as const).map(model => {
+              const scores = model === 'baseline-media' ? snapshot.scenarios[id].baseline.metrics : snapshot.scenarios[id].models[model].metrics;
+              return ([['test', t("Teste")], ['cvMean', t("Média da validação cruzada")]] as const).map(([partition, label]) => (
+                <tr><th scope="row">{models[model]}</th><td>{label}</td>{indicators.map(([field]) => <td><data value={scores[partition][field]}>{format.format(scores[partition][field])}</data></td>)}</tr>
+              ));
+            })}
+          </tbody>
+        </table>
+      </div>
+    ))}
+    <p>{Astro.url.pathname.startsWith('/en/') ? 'Test scores describe the separate holdout. Cross-validation scores summarize folds of the training set. MAE averages absolute errors. RMSE gives larger errors more weight.' : 'As métricas de teste vêm do holdout separado. A validação cruzada resume os folds do treino. MAE é a média dos erros absolutos. RMSE dá mais peso aos erros maiores.'}</p>
+  </details>
+</div>
+
+<script>
+  import { initializeMlPlayground } from './client/ml';
+  initializeMlPlayground();
+</script>
+
+<style>
+  [data-ml-playground] { min-inline-size: 0; }
+  .ml-form, .ml-metrics, .table-scroll { margin-block-start: 1rem; }
+  .ml-fields { display: grid; gap: 0.75rem; }
+  .ml-fields > div { min-inline-size: 0; }
+  .ml-fields input {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-control);
+    background: var(--page);
+    color: var(--ink);
+  }
+  #ml-limits { margin-block: 0.85rem; overflow-wrap: anywhere; }
+  .ml-metrics td { font-variant-numeric: tabular-nums; }
+  @media (min-width: 40rem) { .ml-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

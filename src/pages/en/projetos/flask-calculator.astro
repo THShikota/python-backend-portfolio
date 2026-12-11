@@ -1,0 +1,12 @@
+---
+import ProjectCase from '../../../components/projects/ProjectCase.astro';
+import CalculatorPlayground from '../../../components/playgrounds/CalculatorPlayground.astro';
+import { projects, repositoryHref } from '../../../content/projects';
+
+const project = projects.find(({ slug }) => slug === 'flask-calculator');
+if (!project) throw new Error('Missing Flask Calculator project');
+---
+
+<ProjectCase project={project}>
+  <CalculatorPlayground slot="playground" repository={repositoryHref(project.repository)} />
+</ProjectCase>

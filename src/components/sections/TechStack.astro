@@ -1,0 +1,65 @@
+---
+import { translator, localizeContent } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { featuredTechnologies as original_featuredTechnologies, practicalSkills as original_practicalSkills, professionalSkills as original_professionalSkills, technologyGroups as original_technologyGroups } from '../../content/learning';
+import { sections as original_sections } from '../../content/portfolio';
+
+const sections = localizeContent(original_sections, Astro.url.pathname);
+
+const technologyGroups = localizeContent(original_technologyGroups, Astro.url.pathname);
+
+const professionalSkills = localizeContent(original_professionalSkills, Astro.url.pathname);
+
+const practicalSkills = localizeContent(original_practicalSkills, Astro.url.pathname);
+
+const featuredTechnologies = localizeContent(original_featuredTechnologies, Astro.url.pathname);
+const { id, label, number } = sections.technologies;
+const heading = `${id}-titulo`;
+const featuredNames = new Set(featuredTechnologies.map(({ name }) => name));
+const contexts = [
+  { title: t("Experiência profissional"), items: professionalSkills },
+  { title: t("Tecnologias aplicadas em projetos"), items: practicalSkills },
+];
+const alreadyListed = new Set([...professionalSkills, ...practicalSkills, ...featuredTechnologies.flatMap(({ name, label }) => [name, label ?? name])]);
+const studyGroups = technologyGroups
+  .map(({ label, items }) => ({ label, items: items.filter((item) => !alreadyListed.has(item)) }))
+  .filter(({ items }) => items.length > 0);
+---
+
+<section class="page-section" id={id} aria-labelledby={heading} tabindex="-1">
+  <Container>
+    <SectionHeading id={heading} title={label} number={number} />
+    <ul class="technology-featured" role="list" aria-label={t("Tecnologias em destaque")}>
+      {featuredTechnologies.map(({ name, label, icon }) => (
+        <li class="content-card">
+          <span class="technology-icon" style={`--technology-icon: url('/icons/technologies/${icon}.svg')`} aria-hidden="true"></span>
+          <strong>{label ?? name}</strong>
+          <span class="technology-context">
+            {professionalSkills.includes(name) ? t("Experiência profissional") : practicalSkills.includes(name) ? t("Aplicada em projetos") : t("Estudos")}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <div class="content-grid">
+      {contexts.map(({ title, items }) => (
+        <div class="content-card">
+          <h3>{title}</h3>
+          <p>{items.filter((item) => !featuredNames.has(item)).join(' · ')}</p>
+        </div>
+      ))}
+    </div>
+    <div class="technology-catalog">
+      <h3 class="subheading">{t("Conhecimentos e estudos por área")}</h3>
+      <div class="content-grid">
+        {studyGroups.map(({ label: group, items }) => (
+          <div class="content-card">
+            <h4>{group}</h4>
+            <p>{items.join(' · ')}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>

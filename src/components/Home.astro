@@ -1,0 +1,36 @@
+---
+import { localizeContent } from "../lib/locale";
+import About from './sections/About.astro';
+import Certificates from './sections/Certificates.astro';
+import Contact from './sections/Contact.astro';
+import Experience from './sections/Experience.astro';
+import Hero from './sections/Hero.astro';
+import Projects from './sections/Projects.astro';
+import Skills from './sections/Skills.astro';
+import TechStack from './sections/TechStack.astro';
+import { homeNavigation as original_homeNavigation, profile as original_profile, sections as original_sections } from '../content/portfolio';
+import { projects as original_projects } from '../content/projects';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = localizeContent(original_projects, Astro.url.pathname);
+
+const sections = localizeContent(original_sections, Astro.url.pathname);
+
+const profile = localizeContent(original_profile, Astro.url.pathname);
+
+const homeNavigation = localizeContent(original_homeNavigation, Astro.url.pathname);
+
+const showProjects = projects.length > 0;
+const navigation = homeNavigation.filter(({ href }) => href !== `#${sections.projects.id}` || showProjects);
+---
+
+<BaseLayout title={`${profile.name} | ${profile.role}`} description={profile.introduction} navigation={navigation}>
+  <Hero projectsHref={showProjects ? `#${sections.projects.id}` : undefined} />
+  <About />
+  <Skills />
+  <TechStack />
+  <Projects projects={projects} />
+  <Experience />
+  <Certificates />
+  <Contact />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { localizeContent } from "../../lib/locale";
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { profile as original_profile, sections as original_sections } from '../../content/portfolio';
+
+const sections = localizeContent(original_sections, Astro.url.pathname);
+
+const profile = localizeContent(original_profile, Astro.url.pathname);
+const { id, label, number } = sections.about;
+const heading = `${id}-titulo`;
+---
+
+<section class="page-section" id={id} aria-labelledby={heading} tabindex="-1">
+  <Container>
+    <div class="about-inner">
+      <SectionHeading id={heading} title={label} number={number} />
+      <div class="about-copy">
+        <h3>{profile.aboutTitle}</h3>
+        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+    <ul class="pillar-grid" role="list">
+      {profile.pillars.map(({ title, description }) => (
+        <li class="content-card">
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

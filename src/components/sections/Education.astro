@@ -1,0 +1,29 @@
+---
+import { translator, localizeContent } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import { profile as original_profile } from '../../content/portfolio';
+import { languages as original_languages } from '../../content/learning';
+
+const languages = localizeContent(original_languages, Astro.url.pathname);
+const profile = localizeContent(original_profile, Astro.url.pathname);
+
+---
+
+<section class="education-section" id="formacao" aria-labelledby="formacao-titulo">
+  <h3 id="formacao-titulo" class="subheading">{t("Formação acadêmica")}</h3>
+  <ul class="education-grid" role="list">
+    {profile.education.map(({ level, title, start, end }) => (
+      <li>
+        <p>{level} · <time datetime={start}>{start}</time>–<time datetime={end}>{end}</time></p>
+        <h4>{title}</h4>
+        <p class="education-institution">{profile.educationInstitution}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="content-card education-languages">
+    <h4>{t("Idiomas")}</h4>
+    {languages.map(({ name, level, description }) => (
+      <p><strong>{name}</strong> — <span lang="en">{level}</span> ({description}).</p>
+    ))}
+  </div>
+</section>

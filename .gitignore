@@ -1,0 +1,21 @@
+# Saídas do build e tipos gerados
+dist/
+.astro/
+.netlify/
+
+# Dependências e logs locais
+node_modules/
+*.log
+
+# Variáveis de ambiente privadas
+.env
+.env.*
+!.env.example
+
+# Configurações locais de editores e do sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+docs

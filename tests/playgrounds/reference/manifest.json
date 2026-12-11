@@ -1,0 +1,74 @@
+{
+  "project": "flask-calculator",
+  "repository": "https://github.com/THShikota/flask-calculator",
+  "revision": "fb547ab64faa8ec70b0362104b6bea417d5a5bbf",
+  "contract": "flask-calculator-5.2.1.B",
+  "sourcePath": "tests/fixtures/calculator_contract_vectors.json",
+  "sourceUrl": "https://github.com/THShikota/flask-calculator/blob/fb547ab64faa8ec70b0362104b6bea417d5a5bbf/tests/fixtures/calculator_contract_vectors.json",
+  "localPath": "tests/playgrounds/reference/calculator_contract_vectors.json",
+  "sha256": "c67c2e77d9bbc84cc9eaf6b78e6f70eca6fbe296ee118db5b75e439fdafb8b14",
+  "bytes": 3402,
+  "httpCases": 23,
+  "roundingCases": 1,
+  "purpose": "tests-only",
+  "tasks": {
+    "revision": "93ba03f65b3b4cd28b87aa2d1b1f516a38786200",
+    "contract": "tasks-flask-crud-5.2.2.B",
+    "sourceUrl": "https://github.com/THShikota/tasks-flask-crud/blob/93ba03f65b3b4cd28b87aa2d1b1f516a38786200/tests/fixtures/tasks_contract_vectors.json",
+    "localPath": "tests/playgrounds/reference/tasks_contract_vectors.json",
+    "sha256": "87303bc20bea36eb81e00d89f7082cb5fd26f081098cfdd7031d25e56ef843ad",
+    "bytes": 95556,
+    "scenarios": 8,
+    "steps": 52,
+    "purpose": "tests-only"
+  },
+  "ml": {
+    "revision": "6ad0e31abdb92ace05fa67ed7152cea4a06fccee",
+    "contract": "scikit-learn-model-5.2.3.B",
+    "artifact": {
+      "sourcePath": "artifacts/models.json",
+      "localPath": "src/lib/playgrounds/ml/models.json",
+      "sha256": "74113ee8838f4b4e8c8b15cabb04dd03f81ee56eb0d875b580eb2ce9f006fa87",
+      "bytes": 18918,
+      "purpose": "tests-and-ml-route"
+    },
+    "fixture": {
+      "sourcePath": "tests/fixtures/ml_contract_vectors.json",
+      "localPath": "tests/playgrounds/reference/ml_contract_vectors.json",
+      "sha256": "304571e4642a5be20101c99a541218e70134e38a911e8861972c5d16f35df0d8",
+      "bytes": 25913,
+      "vectors": 67,
+      "purpose": "tests-only"
+    }
+  },
+  "mlEvolution": {
+    "repository": "https://github.com/THShikota/scikit-learn-model",
+    "revision": "22a11d2b877c15cd18af6642d9ae2b95011cd2fe",
+    "ciRun": "48548901957",
+    "references": {
+      "classification": {
+        "contract": "scikit-learn-model-5.4.C-classification",
+        "schemaVersion": 1,
+        "sourcePath": "artifacts/classification.json",
+        "localPath": "src/lib/playgrounds/ml/classification.json",
+        "bytes": 11888,
+        "sha256": "bef06ec42c22c995a7c34897fdd0a194fb8548c51616d8f992e57cc4e9f13fc9"
+      },
+      "visualizations": {
+        "contract": "scikit-learn-model-5.4.C-visualizations",
+        "schemaVersion": 1,
+        "sourcePath": "artifacts/visualizations.json",
+        "localPath": "src/lib/playgrounds/ml/visualizations.json",
+        "bytes": 289483,
+        "sha256": "ddba722263820596dd6bd5472eb0c0cf95594eef1ecb3fa9b4d05b4e7911ec29"
+      },
+      "fixture": {
+        "vectors": 47,
+        "sourcePath": "tests/fixtures/classification_contract_vectors.json",
+        "localPath": "tests/playgrounds/reference/classification_contract_vectors.json",
+        "bytes": 12537,
+        "sha256": "36cbd8a7e5855351aa6902fb26ec2a8791b40bf7800aecf04a7c21b1d5384ea0"
+      }
+    }
+  }
+}

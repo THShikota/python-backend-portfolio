@@ -1,0 +1,123 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../content/portfolio';
+import { alternateHref, isEnglish, translator } from '../lib/locale';
+
+interface Props {
+  title: string;
+  description: string;
+  navigation: readonly { href: string; label: string }[];
+}
+
+const { title, description, navigation } = Astro.props;
+const english = isEnglish(Astro.url.pathname);
+const other = alternateHref(Astro.url.pathname);
+const t = translator(Astro.url.pathname);
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
+const profilePage = canonical && isHome ? {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical.href,
+  inLanguage: english ? 'en' : 'pt-BR',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    sameAs: [profile.github, profile.linkedin],
+  },
+} : undefined;
+---
+
+<!doctype html>
+<html lang={english ? 'en' : 'pt-BR'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/icons/technologies/terminal.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={english ? 'en_US' : 'pt_BR'} />
+    <meta property="og:locale:alternate" content={english ? 'pt_BR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {canonical && Astro.site && (
+      <>
+        <link rel="canonical" href={canonical.href} />
+        <meta property="og:url" content={canonical.href} />
+        <link rel="alternate" hreflang={english ? 'pt-BR' : 'en'} href={new URL(other, Astro.site).href} />
+        <link rel="alternate" hreflang={english ? 'en' : 'pt-BR'} href={canonical.href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(english ? other : Astro.url.pathname, Astro.site).href} />
+      </>
+    )}
+    {profilePage && <script type="application/ld+json" set:html={JSON.stringify(profilePage).replaceAll('<', '\\u003c')} />}
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <title>{title}</title>
+  </head>
+  <body id="topo" tabindex="-1" class="min-h-dvh bg-page font-sans text-ink antialiased">
+    <a class="skip-link" href="#conteudo">{t('Pular para o conteúdo')}</a>
+    <Header navigation={navigation}>
+      <div class="site-preferences" slot="preferences">
+        <a href={other} hreflang={english ? 'pt-BR' : 'en'} lang={english ? 'pt-BR' : 'en'}
+          aria-label={english ? 'Português' : 'English'} data-language>{english ? 'PT' : 'EN'}</a>
+        <select data-theme-choice hidden aria-label={t('Tema visual')}>
+          <option value="system">{t('Sistema')}</option>
+          <option value="light">{t('Claro')}</option>
+          <option value="dark">{t('Escuro')}</option>
+        </select>
+      </div>
+    </Header>
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<script>
+  const theme = document.querySelector<HTMLSelectElement>('[data-theme-choice]');
+  const initial = document.documentElement.dataset.theme;
+  if (theme) {
+    theme.value = initial === 'dark' || initial === 'light' ? initial : 'system';
+    theme.hidden = false;
+    theme.addEventListener('change', () => {
+      const selected = theme.value;
+      if (selected === 'light' || selected === 'dark') document.documentElement.dataset.theme = selected;
+      else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem('portfolio-theme', selected); } catch {}
+    });
+  }
+  const language = document.querySelector<HTMLAnchorElement>('[data-language]');
+  if (language) {
+    const route = language.pathname;
+    const sync = () => {
+      const hash = location.hash;
+      language.href = route + (hash && document.getElementById(hash.slice(1)) ? hash : '');
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+  }
+</script>
+
+<style>
+  .site-preferences { display: flex; align-items: center; gap: 0.3rem; margin-inline-start: auto; }
+  .site-preferences a, .site-preferences select {
+    min-block-size: 44px;
+    padding-inline: 0.4rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-control);
+    background: var(--page);
+    color: var(--ink);
+    font-size: 0.82rem;
+  }
+  .site-preferences a { display: inline-grid; place-items: center; font-weight: 700; min-inline-size: 44px; }
+</style>

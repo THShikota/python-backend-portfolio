@@ -1,0 +1,140 @@
+---
+import { translator } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { TASKS_CONTRACT } from '../../lib/playgrounds/tasks/api';
+---
+
+<section class="project-case-section tasks-playground" aria-labelledby="tasks-playground">
+  <SectionHeading id="tasks-playground" title="Tasks API Playground" />
+  <p>
+    {t('Experimente o ciclo de uma tarefa com o contrato')} <code>{TASKS_CONTRACT}</code>.
+    {t('As requisições são simuladas neste navegador e a lista começa vazia a cada carregamento.')}
+  </p>
+  <div class="demo-card task-fallback" data-task-fallback>
+    <h3>{t("Exemplo estático")}</h3>
+    <p>{t('Com a lista vazia,')} <code>GET /tasks</code> {t('retorna HTTP 200 com o seguinte JSON.')}</p>
+    <pre class="code-block" tabindex="0" aria-label={t("Exemplo de resposta")}>{JSON.stringify({ tasks: [], total_tasks: 0 }, null, 2)}</pre>
+    <p>{t("A simulação interativa requer JavaScript.")}</p>
+  </div>
+
+  <div class="tasks-grid" data-tasks-interface hidden>
+    <form class="demo-card request-card" data-task-form>
+      <h3>{t("Requisição simulada")}</h3>
+      <label for="tasks-example">{t("Exemplo")}</label>
+      <select id="tasks-example" data-task-example>
+        <option value="">{t("Escolher um exemplo")}</option>
+        <option value="create">{t("Criar uma tarefa")}</option>
+        <option value="list">{t("Listar tarefas")}</option>
+        <option value="get">{t("Consultar uma tarefa")}</option>
+        <option value="update">{t("Atualizar uma tarefa")}</option>
+        <option value="remove">{t("Excluir uma tarefa")}</option>
+        <option value="missing">{t("Consultar um recurso inexistente")}</option>
+        <option value="invalid">{t("Enviar um título inválido")}</option>
+        <option value="options">{t("Consultar os métodos com OPTIONS")}</option>
+      </select>
+      <label for="tasks-method">{t("Método")}</label>
+      <select id="tasks-method" name="method">
+        <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option>
+        <option>HEAD</option><option>OPTIONS</option><option>PATCH</option>
+      </select>
+      <label for="tasks-path">{t("Caminho")}</label>
+      <input id="tasks-path" name="path" value="/tasks" spellcheck="false" autocomplete="off" />
+      <label for="tasks-media">{t("Tipo de conteúdo")}</label>
+      <input id="tasks-media" name="media" value="application/json" spellcheck="false" autocomplete="off" />
+      <label for="tasks-body">{t("Corpo JSON")}</label>
+      <textarea id="tasks-body" name="body" rows="5" spellcheck="false" autocomplete="off" aria-describedby="tasks-body-help"></textarea>
+      <p class="task-help" id="tasks-body-help">{t("POST e PUT processam JSON UTF-8 de até 16 KiB.")}</p>
+      <p class="feedback" id="tasks-field-error" hidden></p>
+      <div class="button-row">
+        <Button type="submit">{t("Executar")}</Button>
+        <button class="button button--secondary" type="reset">{t("Restaurar formulário")}</button>
+      </div>
+    </form>
+
+    <section class="demo-card task-response" aria-labelledby="tasks-response-title">
+      <h3 id="tasks-response-title">{t("Última resposta simulada")}</h3>
+      <p data-task-idle>{t("Execute uma requisição para ver a resposta.")}</p>
+      <div hidden data-task-exchange>
+        <p><strong data-task-status></strong></p>
+        <h4>{t("Cabeçalhos")}</h4>
+        <pre class="code-block" tabindex="0" aria-label={t("Cabeçalhos da resposta")} data-task-headers></pre>
+        <h4>{t("Corpo da resposta")}</h4>
+        <pre class="code-block" tabindex="0" aria-label={t("Corpo da resposta")}><code data-task-output></code></pre>
+        <div class="button-row">
+          <button type="button" class="button button--secondary" data-task-copy>{t("Copiar resposta")}</button>
+          <button type="button" class="button button--secondary" data-task-clear>{t("Limpar resultado")}</button>
+        </div>
+      </div>
+      <p class="feedback" role="status" data-task-feedback></p>
+    </section>
+
+    <section class="demo-card task-state" aria-labelledby="tasks-state-title">
+      <h3 id="tasks-state-title">{t("Tarefas em memória")}</h3>
+      <p data-task-count>{t("0 tarefas · Próximo ID 1")}</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={t("Tabela de tarefas")}>
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">{t("Título")}</th><th scope="col">{t("Descrição")}</th><th scope="col">Status</th></tr></thead>
+          <tbody data-task-rows></tbody>
+        </table>
+      </div>
+      <button type="button" class="button button--secondary" data-task-restart>{t("Reiniciar armazenamento")}</button>
+    </section>
+  </div>
+</section>
+
+<script>
+  import { initializeTasksPlayground } from './client/tasks';
+  initializeTasksPlayground();
+</script>
+
+<style>
+  .tasks-grid:not([hidden]) {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .tasks-grid, .task-fallback {
+    margin-block-start: 1.2rem;
+  }
+
+  .request-card > label:not(:first-of-type), .button-row, .table-scroll, .task-state > button {
+    margin-block-start: 0.8rem;
+  }
+
+  input, textarea {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-control);
+    background: var(--page);
+    color: var(--ink);
+    font: 500 0.875rem / 1.5 var(--font-mono);
+  }
+
+  textarea { resize: vertical; }
+
+  .task-help {
+    margin-block-start: 0.4rem;
+    font-size: 0.875rem;
+  }
+
+  .task-response .code-block {
+    max-block-size: 26rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .task-state td { overflow-wrap: anywhere; }
+
+  @media (min-width: 52rem) {
+    .tasks-grid:not([hidden]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    .task-state { grid-column: 1 / -1; }
+  }
+</style>

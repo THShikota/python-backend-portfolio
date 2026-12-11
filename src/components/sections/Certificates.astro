@@ -1,0 +1,37 @@
+---
+import { translator, localizeContent } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { declaredCourses as original_declaredCourses, studyPlatforms as original_studyPlatforms } from '../../content/learning';
+import { sections as original_sections } from '../../content/portfolio';
+
+const sections = localizeContent(original_sections, Astro.url.pathname);
+
+const studyPlatforms = localizeContent(original_studyPlatforms, Astro.url.pathname);
+
+const declaredCourses = localizeContent(original_declaredCourses, Astro.url.pathname);
+const { id, label, number } = sections.certificates;
+const heading = `${id}-titulo`;
+---
+
+<section class="page-section" id={id} aria-labelledby={heading} tabindex="-1">
+  <Container>
+    <SectionHeading id={heading} title={label} number={number} />
+    <div class="content-grid">
+      <div class="content-card">
+        <h3>{t("Plataformas de estudo")}</h3>
+        <dl class="study-list">
+          {studyPlatforms.map(({ name, focus }) => (
+            <div><dt>{name}</dt><dd>{focus}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div class="content-card">
+        <h3>{t("Cursos complementares")}</h3>
+        <p>{t("Formação complementar em desenvolvimento de software, computação em nuvem, inteligência artificial e qualidade de software.")}</p>
+        <ul class="bullet-list">{declaredCourses.map(({ title, note }) => <li>{title}{note && ` — ${note}`}</li>)}</ul>
+      </div>
+    </div>
+  </Container>
+</section>

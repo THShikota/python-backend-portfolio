@@ -1,0 +1,139 @@
+---
+import Container from './ui/Container.astro';
+import ScrollProgress from './ScrollProgress.astro';
+import { profile } from '../content/portfolio';
+import { homeHref, translator } from '../lib/locale';
+
+interface Props {
+  navigation: readonly { href: string; label: string }[];
+}
+
+const { navigation } = Astro.props;
+const t = translator(Astro.url.pathname);
+---
+
+<header class="site-header" data-section-header>
+  <Container class="header-inner">
+    <a class="brand" href={homeHref(Astro.url.pathname)} aria-label={`${profile.name}, ${t('página inicial')}`}>
+      <span class="brand-mark" aria-hidden="true">{profile.initials}</span>
+      <span class="brand-name" aria-hidden="true">{profile.name}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label={t('Navegação principal')}>
+      <ul>
+        {navigation.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+
+    <slot name="preferences" />
+
+    <details class="mobile-nav" data-mobile-nav>
+      <summary class="menu-toggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        Menu
+      </summary>
+      <nav class="mobile-panel" aria-label={t('Navegação principal')}>
+        <ul>
+          {navigation.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </details>
+  </Container>
+  <ScrollProgress />
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-section-header]');
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]');
+  const toggle = menu?.querySelector('summary');
+  const panel = menu?.querySelector<HTMLElement>('.mobile-panel');
+
+  panel?.addEventListener('focusin', (event) => {
+    if (!(event.target instanceof HTMLAnchorElement)) return;
+
+    const link = event.target.getBoundingClientRect();
+    const top = panel.getBoundingClientRect().top + panel.clientTop;
+    const bottom = top + panel.clientHeight;
+    if (link.top < top) panel.scrollTop += link.top - top;
+    else if (link.bottom > bottom) panel.scrollTop += link.bottom - bottom;
+  });
+
+  if (menu && toggle) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        toggle.focus();
+      }
+    });
+
+    menu.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (!link?.hash) return;
+
+      menu.open = false;
+      if (link.pathname === window.location.pathname && link.search === window.location.search) {
+        document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+      }
+    });
+
+    window.matchMedia('(min-width: 78rem)').addEventListener('change', (event) => {
+      if (event.matches && menu.open) {
+        const focused = menu.contains(document.activeElement);
+        menu.open = false;
+        if (focused) document.querySelector<HTMLAnchorElement>('.desktop-nav a')?.focus();
+      }
+    });
+  }
+
+  if (header?.querySelector('nav a[href^="#"]')) {
+    const linksBySection = new Map<HTMLElement, HTMLAnchorElement[]>();
+    for (const link of header.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]')) {
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section) continue;
+      const links = linksBySection.get(section) ?? [];
+      links.push(link);
+      linksBySection.set(section, links);
+    }
+
+    const sections = [...linksBySection.keys()];
+    const page = document.documentElement;
+    let active: HTMLElement | undefined;
+    let anchorOffset = 0;
+    let frame = 0;
+
+    function updateActiveSection() {
+      frame = 0;
+      const last = sections.at(-1);
+      const atBottom = window.scrollY > 0 && window.scrollY + page.clientHeight >= page.scrollHeight - 2;
+      const current = atBottom && last && last.getBoundingClientRect().top < page.clientHeight
+        ? last
+        : sections.findLast((section) => section.getBoundingClientRect().top <= anchorOffset + 2);
+      if (current === active) return;
+
+      if (active) linksBySection.get(active)?.forEach((link) => link.removeAttribute('aria-current'));
+      if (current) linksBySection.get(current)?.forEach((link) => link.setAttribute('aria-current', 'location'));
+      active = current;
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateActiveSection);
+    }
+
+    const refreshOffset = () => {
+      page.style.setProperty('--anchor-header-size', `${header.offsetHeight}px`);
+      const first = sections[0];
+      if (first) anchorOffset = parseFloat(getComputedStyle(first).scrollMarginBlockStart);
+      scheduleUpdate();
+    };
+
+    const resize = new ResizeObserver(refreshOffset);
+    resize.observe(header);
+    resize.observe(document.body);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('hashchange', scheduleUpdate);
+    refreshOffset();
+  }
+</script>

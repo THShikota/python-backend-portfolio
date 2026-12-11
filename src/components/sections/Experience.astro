@@ -1,0 +1,49 @@
+---
+import { translator, localizeContent } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Education from './Education.astro';
+import { experiences as original_experiences } from '../../content/experience';
+import { profile as original_profile, sections as original_sections } from '../../content/portfolio';
+
+const sections = localizeContent(original_sections, Astro.url.pathname);
+
+const profile = localizeContent(original_profile, Astro.url.pathname);
+
+const experiences = localizeContent(original_experiences, Astro.url.pathname);
+
+const { id, label, number } = sections.experience;
+const heading = `${id}-titulo`;
+const month = new Intl.DateTimeFormat(profile.language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const formatMonth = (date: string) => month.format(new Date(`${date}-01T00:00:00Z`));
+---
+
+<section class="page-section" id={id} aria-labelledby={heading} tabindex="-1">
+  <Container>
+    <SectionHeading id={heading} title={label} number={number} />
+    <ol class="timeline" role="list">
+      {experiences.map(({ company, role, start, end, summary, responsibilities, description, technologies }) => (
+        <li class="timeline-entry">
+          <article class="content-card timeline-card">
+            <div class="timeline-meta">
+              <p class="timeline-company">{company}</p>
+              <p class="timeline-date"><time datetime={start}>{formatMonth(start)}</time> {t('a')} <time datetime={end}>{formatMonth(end)}</time></p>
+            </div>
+            <div class="timeline-body">
+              <h3>{role}</h3>
+              <p>{summary}</p>
+              {technologies && <p class="timeline-technologies">{technologies.join(' · ')}</p>}
+              <details>
+                <summary>{t("Responsabilidades")} <span class="sr-only">{t('em')} {company}</span></summary>
+                {description && <p>{description}</p>}
+                <ul class="bullet-list">{responsibilities.map((item) => <li>{item}</li>)}</ul>
+              </details>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+    <Education />
+  </Container>
+</section>

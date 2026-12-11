@@ -1,0 +1,238 @@
+---
+import { translator } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { CALCULATOR_CONTRACT, JSON_MEDIA } from '../../lib/playgrounds/calculator/contract';
+import { dispatchCalculator } from '../../lib/playgrounds/calculator/dispatch';
+import { calculatorLanguage } from './calculator-copy';
+
+interface Props {
+  repository: string;
+}
+
+const { repository } = Astro.props;
+const { copy, operations } = calculatorLanguage(Astro.url.pathname.startsWith('/en/'));
+const initialExample = operations[1].examples[0];
+const staticResponse = dispatchCalculator({
+  operation: 1, media: JSON_MEDIA, body: new TextEncoder().encode(initialExample.body),
+});
+---
+
+<section class="project-case-section calculator-playground" aria-labelledby="calculator-playground" data-calculator-playground>
+  <SectionHeading id="calculator-playground" title={copy.title} description={copy.intro} />
+  <div class="playground-meta">
+    <span class="execution-label">{t("Execução local")}</span>
+    <code>{CALCULATOR_CONTRACT}</code>
+    <a class="text-link" href={repository}>{t("Repositório de referência")}</a>
+  </div>
+  <p>{copy.notice}</p>
+
+  <section class="demo-card numeric-precision" aria-labelledby="calculator-precision">
+    <h3 id="calculator-precision">{t("Precisão numérica")}</h3>
+    <p>
+      {t('A simulação passou nos')} <strong>{t('24 de 24 vetores oficiais')}</strong>.
+    </p>
+    <p>{t('Em 4.846 casos diferenciais, houve 4.825 coincidências (99,57%) e 21 divergências, sete delas de status HTTP. A porcentagem descreve somente o conjunto testado.')}</p>
+    <p>
+      {t('No Calculator 2, a primeira diferença medida na potência foi de 1 ULP, um passo entre valores binary64 representáveis. Para entradas quase iguais, essa diferença pode alterar um desvio-padrão muito pequeno ou fazê-lo chegar a zero. Seu inverso amplifica a diferença, e o resultado pode mudar entre 200 e 422 conforme o runtime.')}
+    </p>
+    <p>{t("O simulador limita o JSON a 512 níveis. O limite do parser Python depende do ambiente.")}</p>
+  </section>
+
+  <div class="demo-card fallback" data-fallback>
+    <h3>{t("Exemplo estático")}</h3>
+    <p>{operations[1].description}</p>
+    <p>{copy.initFailed}</p>
+    <pre class="code-block" tabindex="0" aria-label={t("Exemplo de requisição")}><code>POST /calculator/1<br />Content-Type: application/json<br /><br />{initialExample.body}</code></pre>
+    <pre class="code-block" tabindex="0" aria-label={t("Exemplo de resposta")}><code>HTTP 200<br />Content-Type: application/json<br /><br />{JSON.stringify(staticResponse.body, null, 2)}</code></pre>
+  </div>
+
+  <form class="playground-grid" novalidate hidden data-form>
+    <fieldset class="demo-card request-panel" aria-labelledby="calculator-request">
+      <h3 id="calculator-request">{t("Requisição simulada")}</h3>
+      <div class="field">
+        <label for="calculator-operation">{t("Operação")}</label>
+        <select id="calculator-operation" data-operation aria-describedby="calculator-operation-help">
+          {Object.entries(operations).map(([value, operation]) => (
+            <option value={value}>{operation.label}</option>
+          ))}
+        </select>
+        <p class="hint" id="calculator-operation-help" data-purpose>{operations[1].description}</p>
+      </div>
+      <p class="endpoint"><strong>POST</strong> <code data-endpoint>/calculator/1</code></p>
+      <div class="field">
+        <label for="calculator-example">{t("Exemplo")}</label>
+        <select id="calculator-example" data-example></select>
+      </div>
+      <div class="field">
+        <label for="calculator-media">{t("Mídia simulada")} <code>Content-Type</code></label>
+        <input id="calculator-media" data-media type="text" value={JSON_MEDIA} spellcheck="false" autocomplete="off"
+          aria-describedby="calculator-mime-hint" />
+        <p class="hint" id="calculator-mime-hint">{copy.mimeHint}</p>
+      </div>
+      <div class="field">
+        <label for="calculator-body">{t("Corpo JSON")}</label>
+        <textarea id="calculator-body" data-body rows="5" spellcheck="false" autocomplete="off"
+          aria-describedby="calculator-editor-hint calculator-byte-count">{initialExample.body}</textarea>
+        <p class="hint" id="calculator-editor-hint">{copy.editorHint}</p>
+        <p class="byte-count" id="calculator-byte-count" data-byte-count></p>
+      </div>
+      <p class="feedback" id="calculator-field-error" hidden></p>
+      <div class="button-row">
+        <Button type="submit">{t("Executar")}</Button>
+        <button class="button button--secondary" type="button" data-reset>{t("Restaurar")}</button>
+      </div>
+    </fieldset>
+
+    <section class="demo-card response-panel" aria-labelledby="calculator-response">
+      <h3 id="calculator-response">{t("Resposta simulada")}</h3>
+      <p class="hint" data-idle>{copy.idle}</p>
+      <div data-exchange hidden>
+        <p class="response-status" data-result-status></p>
+        <h4>{t("Cabeçalhos")}</h4>
+        <pre class="code-block" tabindex="0" aria-label={t("Cabeçalhos da resposta")}><code data-headers></code></pre>
+        <h4>{t("Corpo da resposta")}</h4>
+        <pre class="code-block response-json" tabindex="0" aria-label={t('Corpo da resposta')} data-output></pre>
+        <button class="button button--secondary" type="button" data-copy>{t("Copiar resposta")}</button>
+      </div>
+      <p class="feedback" role="status" data-feedback></p>
+    </section>
+  </form>
+</section>
+
+<script>
+  import { initializeCalculatorPlaygrounds } from './client/calculator';
+  initializeCalculatorPlaygrounds();
+</script>
+
+<style>
+  .playground-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.85rem;
+    margin-block-start: 0.65rem;
+    font: 600 0.8125rem / 1.5 var(--font-mono);
+  }
+
+  .execution-label {
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--python-line);
+    border-radius: var(--radius-control);
+    background: var(--python-surface);
+    color: var(--python-ink);
+  }
+
+  .playground-grid, .fallback, .numeric-precision {
+    margin-block-start: 1.2rem;
+  }
+
+  .numeric-precision p + p {
+    margin-block-start: 0.55rem;
+  }
+
+  .playground-grid:not([hidden]) {
+    display: grid;
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .request-panel, .response-panel {
+    min-inline-size: 0;
+  }
+
+  .field + .field, .endpoint, .endpoint + .field {
+    margin-block-start: 0.95rem;
+  }
+
+  .endpoint {
+    padding: 0.5rem 0.7rem;
+    border-inline-start: 2px solid var(--accent);
+    background: var(--page);
+    overflow-wrap: anywhere;
+  }
+
+  .endpoint strong {
+    margin-inline-end: 0.35rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+
+  .field :is(input, textarea) {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-control);
+    background: var(--page);
+    color: var(--ink);
+    font: 500 0.875rem / 1.55 var(--font-mono);
+  }
+
+  .field textarea {
+    display: block;
+    resize: vertical;
+  }
+
+  .field select {
+    font-family: var(--font-sans);
+  }
+
+  .hint, .byte-count {
+    margin-block-start: 0.36rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .byte-count {
+    font-family: var(--font-mono);
+  }
+
+  .request-panel .button-row {
+    margin-block-start: 0.9rem;
+  }
+
+  .response-status {
+    margin-block: 0.6rem 0.9rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--availability-line);
+    border-radius: var(--radius-control);
+    background: var(--availability-surface);
+    color: var(--availability-ink);
+    font: 650 0.875rem / 1.5 var(--font-mono);
+  }
+
+  .response-status[data-error] {
+    border-color: var(--python-line);
+    background: var(--python-surface);
+    color: var(--python-ink);
+  }
+
+  .response-panel h4 {
+    font-weight: 700;
+  }
+
+  .response-panel .code-block {
+    max-block-size: 21rem;
+    font-size: 0.875rem;
+  }
+
+  .response-json {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .response-panel .feedback:empty {
+    margin-block-start: 0;
+    min-block-size: 0;
+  }
+
+  @media (min-width: 52rem) {
+    .playground-grid:not([hidden]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

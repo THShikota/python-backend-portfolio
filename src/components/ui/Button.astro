@@ -1,0 +1,19 @@
+---
+type CommonProps = {
+  variant?: 'primary' | 'secondary';
+};
+
+type Props = CommonProps & (
+  | { href: string; disabled?: never; type?: never }
+  | { href?: never; disabled?: boolean; type?: 'button' | 'submit' | 'reset' }
+);
+
+const { href, variant = 'primary', disabled, type = 'button' } = Astro.props;
+const classes = ['button', `button--${variant}`];
+---
+
+{href ? (
+  <a class:list={classes} href={href}><slot /></a>
+) : (
+  <button class:list={classes} type={type} disabled={disabled}><slot /></button>
+)}

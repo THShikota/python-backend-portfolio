@@ -1,0 +1,27 @@
+---
+import type { ProjectDiagram } from '../../content/projects';
+
+interface Props {
+  id: string;
+  diagram: ProjectDiagram;
+}
+
+const { id, diagram } = Astro.props;
+---
+
+<figure class="project-diagram" aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}>
+  <figcaption id={`${id}-title`}>{diagram.title}</figcaption>
+  <p id={`${id}-description`} class="sr-only">{diagram.description}</p>
+  <div class="project-diagram-flow" aria-hidden="true">
+    {diagram.stages.map((stage) => (
+      <div class:list={['project-diagram-stage', { 'project-diagram-stage--split': stage.length > 1 }]}>
+        {stage.map(({ title, detail, accent }) => (
+          <div class:list={['project-diagram-node', { 'project-diagram-node--python': accent === 'python' }]}>
+            <strong>{title}</strong>
+            <span>{detail}</span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</figure>

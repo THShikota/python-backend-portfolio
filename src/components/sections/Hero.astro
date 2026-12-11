@@ -1,0 +1,40 @@
+---
+import { translator, localizeContent } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import BackendDiagram from '../BackendDiagram.astro';
+import { profile as original_profile } from '../../content/portfolio';
+
+const profile = localizeContent(original_profile, Astro.url.pathname);
+
+interface Props {
+  projectsHref?: string;
+}
+
+const { projectsHref } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <Container class="hero-inner">
+    <div class="hero-copy">
+      <Badge tone="availability">{profile.availability}</Badge>
+      <h1 id="hero-title">
+        <span class="hero-name">{profile.name}</span>
+        <span class="hero-role">{profile.role}</span>
+      </h1>
+      <ul class="tag-list hero-specialties" role="list" aria-label={t("Especialidades")}>
+        {profile.specialties.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="hero-description">{profile.introduction}</p>
+      <div class="hero-actions">
+        {projectsHref && <Button href={projectsHref}>{t("Ver projetos")}</Button>}
+        <Button href={profile.github} variant={projectsHref ? 'secondary' : 'primary'}>GitHub</Button>
+        <Button href={profile.linkedin} variant="secondary">LinkedIn</Button>
+      </div>
+    </div>
+
+    <BackendDiagram />
+  </Container>
+</section>

@@ -1,0 +1,35 @@
+---
+import { translator, isEnglish } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import Button from './Button.astro';
+import Badge from './Badge.astro';
+import ProjectDiagram from '../projects/ProjectDiagram.astro';
+import { projectHref, repositoryHref, type Project } from '../../content/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class:list={['project-card', { 'project-card--featured': project.featured, 'project-card--secondary': project.secondary }]}>
+  <div class="project-card-copy">
+    {project.featured && <p class="project-feature-label">{t("Projeto em destaque")}</p>}
+    <p class="project-category">{project.category}</p>
+    <h3>{project.title}</h3>
+    <p class="project-summary">{project.summary}</p>
+    <ul class="tag-list" role="list" aria-label={t("Tecnologias")}>
+      {project.technologies.map((technology) => <li><Badge>{technology}</Badge></li>)}
+    </ul>
+    <div class="button-row project-actions">
+      <Button href={(isEnglish(Astro.url.pathname) ? '/en' : '') + projectHref(project.slug)} variant={project.featured ? 'primary' : 'secondary'}>
+        {t("Estudo de caso")}<span class="sr-only"> — {project.title}</span>
+      </Button>
+      <a class="text-link" href={repositoryHref(project.repository)}>
+        GitHub<span class="sr-only"> — {project.title}</span>
+      </a>
+    </div>
+  </div>
+  {project.featured && <ProjectDiagram id={`vitrine-${project.slug}`} diagram={project.diagram} />}
+</article>

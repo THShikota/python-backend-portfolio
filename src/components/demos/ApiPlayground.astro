@@ -1,0 +1,70 @@
+---
+import { translator } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import { apiRequests } from '../../lib/demos/rest';
+---
+
+<article class="demo-card" data-rest aria-labelledby="rest-title">
+  <h3 id="rest-title">{t("Simulador REST")}</h3>
+  <p>{t("Simulação em TypeScript com dados fictícios em memória. Nenhuma requisição é enviada a uma API real.")}</p>
+  <form>
+    <fieldset disabled>
+      <label for="rest-request">{t("Requisição de exemplo")}</label>
+      <select id="rest-request" name="request">
+        {Object.entries(apiRequests).map(([method, { endpoint }]) => <option value={method}>{method} {endpoint}</option>)}
+      </select>
+      <pre class="code-block" tabindex="0" aria-label={t("Detalhes da requisição")}><code data-request>GET /tasks</code></pre>
+      <div class="button-row">
+        <button type="submit" class="button button--primary">{t("Simular requisição")}</button>
+        <button type="button" class="button button--secondary" data-restore>{t("Restaurar")}</button>
+      </div>
+    </fieldset>
+  </form>
+  <p class="feedback" role="status" data-rest-status>{t("Execute uma requisição para ver o status HTTP simulado.")}</p>
+  <pre class="code-block" tabindex="0" aria-label={t("Corpo JSON simulado")} data-rest-response hidden><code></code></pre>
+</article>
+
+<script>
+  import { apiRequests, simulateRequest, type ApiMethod } from '../../lib/demos/rest';
+  import { TaskStore } from '../../lib/demos/tasks';
+
+  const panel = document.querySelector('[data-rest]');
+  const form = panel?.querySelector('form');
+  const fields = form?.querySelector('fieldset');
+  const method = form?.querySelector('select');
+  const request = panel?.querySelector('[data-request]');
+  const message = panel?.querySelector('[data-rest-status]');
+  const response = panel?.querySelector<HTMLElement>('[data-rest-response]');
+  const code = response?.querySelector('code');
+  const restore = panel?.querySelector('[data-restore]');
+
+  if (form && fields && method && request && message && response && code && restore) {
+    const store = new TaskStore();
+    const renderRequest = () => {
+      const current = apiRequests[method.value as ApiMethod];
+      request.textContent = `${method.value} ${current.endpoint}${'body' in current ? `\n\n${JSON.stringify(current.body, null, 2)}` : ''}`;
+      response.hidden = true;
+      code.textContent = '';
+      message.textContent = (document.documentElement.lang === "en" ? "Run the selected request to see the HTTP status." : 'Execute a requisição selecionada para ver o status HTTP.');
+    };
+
+    fields.disabled = false;
+    method.addEventListener('change', renderRequest);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const result = simulateRequest(store, method.value as ApiMethod);
+      const locationHeader = result.location ? ` · Location: ${result.location}` : '';
+      const emptyBody = document.documentElement.lang === 'en' ? ' · No response body.' : ' · Sem corpo de resposta.';
+      message.textContent = `HTTP ${result.status}${locationHeader}${result.body === undefined ? emptyBody : ''}`;
+      code.textContent = result.body === undefined ? '' : JSON.stringify(result.body, null, 2);
+      response.hidden = result.body === undefined;
+    });
+    restore.addEventListener('click', () => {
+      store.reset();
+      method.value = 'GET';
+      renderRequest();
+      message.textContent = document.documentElement.lang === 'en'
+        ? 'Initial state restored with 3 tasks.' : 'Estado inicial restaurado com 3 tarefas.';
+    });
+  }
+</script>

@@ -1,0 +1,12 @@
+---
+import ProjectCase from '../../components/projects/ProjectCase.astro';
+import MlLab from '../../components/playgrounds/MlLab.astro';
+import { projects } from '../../content/projects';
+
+const project = projects.find(({ slug }) => slug === 'scikit-learn-model');
+if (!project) throw new Error('Missing synthetic ML project');
+---
+
+<ProjectCase project={project}>
+  <MlLab slot="playground" />
+</ProjectCase>

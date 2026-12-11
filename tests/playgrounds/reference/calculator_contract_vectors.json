@@ -1,0 +1,30 @@
+{
+  "contract": "flask-calculator-5.2.1.B",
+  "comparison": {"default": "exact", "C3.value": {"absolute": 1e-12, "relative": 1e-12}},
+  "vectors": [
+    {"id":"V01","operation":1,"input":{"number":1},"status":200,"response":{"data":{"Calculator":1,"result":14.25}}},
+    {"id":"V02","operation":1,"input":{"number":0},"status":200,"response":{"data":{"Calculator":1,"result":13.59}}},
+    {"id":"V03","operation":1,"input":{"number":1.25,"unit":"x"},"status":200,"response":{"data":{"Calculator":1,"result":14.42}}},
+    {"id":"V04","operation":1,"input":{"number":-1},"status":422,"code":"negative_number","field":"/number"},
+    {"id":"V05","operation":1,"input":{"number":true},"status":422,"code":"invalid_type","field":"/number"},
+    {"id":"V06","operation":2,"input":{"numbers":[2.12,4.62,1.32]},"status":200,"response":{"data":{"Calculator":2,"result":0.08}}},
+    {"id":"V07","operation":2,"input":{"numbers":[-1,1]},"status":200,"response":{"data":{"Calculator":2,"result":0.1}}},
+    {"id":"V08","operation":2,"input":{"numbers":[0,1]},"status":200,"response":{"data":{"Calculator":2,"result":0.2}}},
+    {"id":"V09","operation":2,"input":{"numbers":[1,1]},"status":422,"code":"zero_standard_deviation","field":"/numbers"},
+    {"id":"V10","operation":2,"input":{"numbers":[1]},"status":422,"code":"invalid_length","field":"/numbers"},
+    {"id":"V11","operation":2,"input":{"numbers":[1e-200,2e-200]},"status":422,"code":"zero_standard_deviation","field":"/numbers"},
+    {"id":"V12","operation":3,"input":{"numbers":[0,2]},"status":200,"response":{"data":{"Calculator":3,"Success":true,"value":1}}},
+    {"id":"V13","operation":3,"input":{"numbers":[1,2]},"status":400,"code":"variance_below_product"},
+    {"id":"V14","operation":3,"input":{"numbers":[0,0]},"status":200,"response":{"data":{"Calculator":3,"Success":true,"value":0}}},
+    {"id":"V15","operation":3,"input":{"numbers":[-1]},"status":200,"response":{"data":{"Calculator":3,"Success":true,"value":0}}},
+    {"id":"V16","operation":3,"input":{"numbers":[]},"status":422,"code":"invalid_length","field":"/numbers"},
+    {"id":"V17","operation":3,"input":{"numbers":[0.25,2.5]},"status":200,"response":{"data":{"Calculator":3,"Success":true,"value":1.265625}}},
+    {"id":"V18","operation":3,"input":{"numbers":[1,5.828427124746189]},"status":400,"code":"variance_below_product","notes":"Logo abaixo da igualdade em binary64 no Python. Verificar a mesma decisão no navegador."},
+    {"id":"V19","operation":3,"input":{"numbers":[1,5.82842712474619]},"status":200,"response":{"data":{"Calculator":3,"Success":true,"value":5.82842712474619}},"notes":"Igualdade em binary64 no Python. Verificar a mesma decisão no navegador."},
+    {"id":"V20","operation":1,"raw_body":"{\"number\":NaN}","status":400,"code":"invalid_json"},
+    {"id":"V21","operation":1,"raw_body":"{\"number\":1e309}","status":422,"code":"numeric_range","field":"/number"},
+    {"id":"V22","operation":2,"input":{"numbers":[1,"2"]},"status":422,"code":"invalid_type","field":"/numbers/1"},
+    {"id":"V23","operation":3,"raw_body":"null","status":422,"code":"invalid_body"},
+    {"id":"V24","operation":[1,2],"kind":"rounding","input":[0.125,0.375,2.675],"response":{"C1":[0.12,0.38,2.67],"C2":[0.12,0.38,2.68]},"notes":"Unidade sem transporte HTTP. C1 usa float do Python e C2 usa numpy.float64 antes da serialização."}
+  ]
+}

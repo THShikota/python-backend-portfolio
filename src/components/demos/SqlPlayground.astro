@@ -1,0 +1,92 @@
+---
+import { translator } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import { initialTasks } from '../../lib/demos/tasks';
+import { sqlQueries } from '../../lib/demos/sql';
+---
+
+<article class="demo-card demo-featured" data-sql aria-labelledby="sql-title">
+  <h3 id="sql-title">SQL Playground</h3>
+  <p>{t("Simulação didática de operações SQL. As consultas prontas alteram os registros fictícios em memória, sem banco de dados real.")}</p>
+  <div class="sql-columns">
+    <form>
+      <fieldset disabled>
+        <label for="sql-operation">{t("Operação SQL")}</label>
+        <select id="sql-operation" name="operation">
+          {Object.keys(sqlQueries).map((operation) => <option value={operation}>{operation}</option>)}
+        </select>
+        <pre class="code-block" tabindex="0" aria-label={t("Consulta SQL")}><code data-query>{sqlQueries.SELECT}</code></pre>
+        <div class="button-row">
+          <button type="submit" class="button button--primary">{t("Executar")}</button>
+          <button type="button" class="button button--secondary" data-restore>{t("Restaurar")}</button>
+        </div>
+      </fieldset>
+    </form>
+    <div class="sql-records">
+      <div class="table-scroll" tabindex="0" role="region" aria-label={t("Tabela de tarefas")}>
+        <table>
+          <caption>{t("Registros em memória")}</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">{t("Título")}</th><th scope="col">Status</th></tr></thead>
+          <tbody data-rows>
+            {initialTasks.map(({ id, title, status }) => <tr><td>{id}</td><td>{t(title)}</td><td>{t(status)}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="feedback" role="status" data-sql-result>{t("3 registros iniciais. Registros afetados: 0.")}</p>
+    </div>
+  </div>
+</article>
+
+<script>
+  import { TaskStore } from '../../lib/demos/tasks';
+  import { simulateQuery, sqlQueries, type SqlOperation } from '../../lib/demos/sql';
+  const en = document.documentElement.lang === 'en';
+  const labels: Record<string, string> = {
+    'Estudar Python': 'Study Python', 'Desenvolver API REST': 'Develop REST API',
+    'Modelar banco de dados': 'Model a database', 'Criar testes': 'Write tests',
+    'pendente': 'pending', 'concluído': 'completed',
+  };
+
+  const panel = document.querySelector('[data-sql]');
+  const form = panel?.querySelector('form');
+  const fields = form?.querySelector('fieldset');
+  const operation = form?.querySelector('select');
+  const query = panel?.querySelector('[data-query]');
+  const rows = panel?.querySelector('[data-rows]');
+  const output = panel?.querySelector('[data-sql-result]');
+  const restore = panel?.querySelector('[data-restore]');
+
+  if (form && fields && operation && query && rows && output && restore) {
+    const store = new TaskStore();
+    const selectedOperation = () => operation.value as SqlOperation;
+    const renderQuery = () => { query.textContent = sqlQueries[selectedOperation()]; };
+    const renderTable = () => {
+      const items = store.list().map(({ id, title, status }) => {
+        const row = document.createElement('tr');
+        for (const value of [String(id), title, status]) {
+          const cell = document.createElement('td');
+          cell.textContent = en && Object.hasOwn(labels, value) ? labels[value] : value;
+          row.append(cell);
+        }
+        return row;
+      });
+      rows.replaceChildren(...items);
+    };
+
+    fields.disabled = false;
+    operation.addEventListener('change', renderQuery);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const { affected, message } = simulateQuery(store, selectedOperation(), en);
+      renderTable();
+      output.textContent = `${message} ${en ? 'Affected records' : 'Registros afetados'}: ${affected}.`;
+    });
+    restore.addEventListener('click', () => {
+      store.reset();
+      operation.value = 'SELECT';
+      renderQuery();
+      renderTable();
+      output.textContent = en ? '3 records restored. Affected records: 0.' : '3 registros restaurados. Registros afetados: 0.';
+    });
+  }
+</script>

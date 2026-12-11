@@ -1,0 +1,126 @@
+---
+import { translator, localizeContent, homeHref } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import '../../styles/projects.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import Badge from '../ui/Badge.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectDiagram from './ProjectDiagram.astro';
+import { homeNavigation as original_homeNavigation, profile as original_profile, sections as original_sections } from '../../content/portfolio';
+import { repositoryHref, type Project } from '../../content/projects';
+
+const sections = localizeContent(original_sections, Astro.url.pathname);
+
+const profile = localizeContent(original_profile, Astro.url.pathname);
+
+const homeNavigation = localizeContent(original_homeNavigation, Astro.url.pathname);
+
+interface Props {
+  project: Project;
+}
+
+const project = localizeContent(Astro.props.project, Astro.url.pathname);
+const home = homeHref(Astro.url.pathname);
+const navigation = homeNavigation.map(({ href, label }) => ({ href: home + href, label }));
+const projectsSection = home + '#' + sections.projects.id;
+const repository = repositoryHref(project.repository);
+const auditedRevision = `${repository}/tree/${project.revision}`;
+---
+
+<BaseLayout title={`${project.title} | ${profile.name}`} description={project.summary} navigation={navigation}>
+  <article class="project-case" aria-labelledby="case-title">
+    <header class="project-case-header">
+      <Container>
+        <a class="text-link project-back" href={projectsSection}>{t("Voltar à seção Projetos")}</a>
+        <div class="project-case-hero">
+          <div class="project-case-intro">
+            <p class="project-category">{project.category}</p>
+            <h1 id="case-title">{project.title}</h1>
+            <p class="project-summary">{project.summary}</p>
+            <p class="project-learning-label">{t("Estudo de caso de um projeto de aprendizado")}</p>
+            <div class="project-actions">
+              <Button href={repository} variant="secondary">{t("Ver repositório no GitHub")}</Button>
+            </div>
+          </div>
+          <ProjectDiagram id="arquitetura-diagrama" diagram={project.diagram} />
+        </div>
+      </Container>
+    </header>
+
+    <Container class="project-case-body">
+      <div class="project-case-grid">
+        <section aria-labelledby="case-context">
+          <SectionHeading id="case-context" title={t("Contexto e objetivo")} />
+          <p>{t("A implementação inicial foi desenvolvida acompanhando aulas da Rocketseat. Este estudo descreve a evolução técnica do projeto.")}</p>
+          <p>{project.context}</p>
+        </section>
+        <section aria-labelledby="case-tech">
+          <SectionHeading id="case-tech" title={t("Tecnologias utilizadas")} />
+          <ul class="tag-list" role="list">
+            {project.technologies.map((technology) => <li><Badge>{technology}</Badge></li>)}
+          </ul>
+        </section>
+      </div>
+
+      <section class="project-case-section" aria-labelledby="case-features">
+        <SectionHeading id="case-features" title={t("Funcionalidades implementadas")} />
+        <ul class="bullet-list">{project.features.map((item) => <li>{item}</li>)}</ul>
+        {project.operations && (
+          <div class="project-operation-list">
+            <h3>{t("Operações HTTP na revisão auditada")}</h3>
+            <ul role="list">
+              {project.operations.map(({ method, path, purpose, contract }) => (
+                <li class="project-operation">
+                  <code><strong>{method}</strong> {path}</code>
+                  <div><strong>{purpose}</strong><p>{contract}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      <slot name="playground" />
+
+      <div class="project-case-grid">
+        <section aria-labelledby="case-architecture">
+          <SectionHeading id="case-architecture" title={t("Arquitetura e organização")} />
+          <p>{project.architecture}</p>
+        </section>
+        <section aria-labelledby="case-decisions">
+          <SectionHeading id="case-decisions" title={t("Decisões técnicas")} />
+          <ul class="bullet-list">{project.decisions.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      </div>
+
+      <div class="project-case-grid">
+        <section class="project-verification" aria-labelledby="case-verification">
+          <SectionHeading id="case-verification" title={t("Testes e evidências")} />
+          <p><strong>{project.verification.result}</strong></p>
+          <p>{project.verification.scope}</p>
+          <a class="text-link" href={auditedRevision}>{t("Revisão auditada")} <code>{project.revision.slice(0, 8)}</code></a>
+          {project.verification.ciRun && (
+            <div><a class="text-link" href={`${repository}/actions/runs/${project.verification.ciRun}`}>{t("Execução de integração contínua")}</a></div>
+          )}
+        </section>
+        <section aria-labelledby="case-limits">
+          <SectionHeading id="case-limits" title={t("Limitações atuais")} />
+          <ul class="bullet-list">{project.limitations.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      </div>
+
+      <div class="project-case-grid">
+        <section aria-labelledby="case-learning">
+          <SectionHeading id="case-learning" title={t("Aprendizados técnicos")} />
+          <p>{project.learning}</p>
+        </section>
+        <section aria-labelledby="case-improvements">
+          <SectionHeading id="case-improvements" title={t("Melhorias futuras")} />
+          <ul class="bullet-list">{project.improvements.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      </div>
+    </Container>
+  </article>
+</BaseLayout>

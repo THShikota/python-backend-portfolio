@@ -1,0 +1,96 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import MlPlayground from './MlPlayground.astro';
+import MlClassification from './MlClassification.astro';
+import { SCENARIOS } from '../../lib/playgrounds/ml/contract';
+import { AREAS, ATTRIBUTES } from '../../lib/playgrounds/ml/visual-data';
+import { graphics, label, labText } from './ml-copy';
+import { glossary } from './ml-guidance';
+import '../../styles/ml-lab.css';
+
+const en = Astro.url.pathname.startsWith('/en/');
+const l = labText(en);
+const areas = { exploration: l('Exploração', 'Exploration'), regression: l('Regressão', 'Regression'), classification: l('Classificação', 'Classification') };
+const number = new Intl.NumberFormat(en ? 'en' : 'pt-BR');
+const descriptions = {
+  exploration: l('Conheça os dados e veja quais características variam juntas.', 'Get to know the data and see which features vary together.'),
+  regression: l('Experimente modelos que estimam um valor numérico a partir de características fictícias.', 'Try models that estimate a numeric value from fictional features.'),
+  classification: l('Atribua perfis fictícios a duas classes e explore como a regra de decisão muda o resultado.', 'Assign fictional profiles to two classes and explore how the decision rule changes the result.'),
+};
+---
+<section class="project-case-section ml-lab" aria-labelledby="ml-playground" data-ml-lab>
+  <SectionHeading id="ml-playground" title={l('Laboratório de Machine Learning Sintético', 'Synthetic Machine Learning Lab')}
+    description={l('Explore dados de treino, compare resultados de teste e execute inferência de regressão e classificação no navegador.', 'Explore training data, compare holdout results and run regression and classification inference in the browser.')} />
+  <div class="ml-facts">
+    <span>{l('Inferência local', 'Local inference')}</span>
+    <span>{number.format(6000)} {l('registros sintéticos', 'synthetic records')}</span>
+    <span>4 {l('experimentos (2 por tarefa)', 'experiments (2 per task)')}</span>
+    <span>5 {l('modelos, incluindo baselines', 'models, including baselines')}</span>
+    <span>Python · scikit-learn · TypeScript</span>
+    <a class="text-link" href="https://github.com/THShikota/scikit-learn-model/commit/22a11d2b877c15cd18af6642d9ae2b95011cd2fe">{l('Revisão Python', 'Python revision')} <code>22a11d2</code></a>
+  </div>
+  <div class="ml-orientation">
+    <h3>{l('Como usar o laboratório', 'How to use the lab')}</h3>
+    <p>{l('Machine Learning usa exemplos para aprender padrões. Aqui, os modelos foram ajustados com dados sintéticos, gerados para o exercício. Você pode inspecionar esses dados, estimar um número ou classificar um perfil fictício.', 'Machine learning uses examples to learn patterns. Here, the models were fitted using synthetic data generated for the exercise. You can inspect the data, estimate a number or classify a fictional profile.')}</p>
+    <dl class="ml-scenarios">
+      <div><dt>{l('Sem sinal', 'No signal')}</dt><dd>{l('O alvo foi gerado sem relação aprendível intencional. Pequenas associações podem aparecer por acaso.', 'The target was generated without an intended learnable relationship. Small associations can still arise by chance.')}</dd></div>
+      <div><dt>{l('Com sinal', 'With signal')}</dt><dd>{l('O alvo segue relações artificiais com as entradas. Os modelos podem aprender parte desses padrões.', 'The target follows artificial relationships with the inputs. Models can learn some of these patterns.')}</dd></div>
+    </dl>
+    <details>
+      <summary>{l('Como os resultados são avaliados', 'How the results are evaluated')}</summary>
+      <p>{l('Produzir uma previsão não basta. Comparamos o modelo com uma regra simples (baseline) e medimos seus erros num conjunto separado, o holdout. A validação cruzada usa divisões do treino. O desempenho sintético não demonstra desempenho em pessoas ou situações reais.', 'Producing a prediction is only the first step. We compare the model with a simple baseline and measure its errors on a separate holdout. Cross-validation uses training splits. Synthetic performance does not establish performance on real people or situations.')}</p>
+    </details>
+    <p class="ml-notice">{l('Experimentos educacionais com dados inteiramente sintéticos, sem finalidade clínica.', 'Educational experiments using entirely synthetic data, with no clinical purpose.')}</p>
+  </div>
+  <noscript><p>{l('A inferência e os gráficos interativos exigem JavaScript. Consulte a metodologia e as métricas estáticas abaixo.', 'Inference and interactive charts require JavaScript. See the methodology and static metrics below.')}</p></noscript>
+  <div hidden data-lab-tabs class="ml-tabs" role="tablist" aria-label={l('Áreas do laboratório', 'Lab areas')}>
+    {AREAS.map(area => <button type="button" role="tab" id={`ml-tab-${area}`} aria-controls={`ml-panel-${area}`} aria-selected={area === 'regression'} tabindex={area === 'regression' ? 0 : -1} data-tab={area}>{areas[area]}</button>)}
+  </div>
+  {AREAS.map(area => (
+    <section class="ml-panel" id={`ml-panel-${area}`} data-area={area} aria-labelledby={`ml-title-${area}`}>
+      <h3 id={`ml-title-${area}`}>{areas[area]}</h3>
+      <p class="ml-area-intro">{descriptions[area]}</p>
+      <div class="ml-area-content">
+        {area === 'exploration' && <p>{l('Os histogramas e as correlações usam o treino. A dispersão usa uma amostra determinística de 240 observações por cenário, sem reposição.', 'Histograms and correlations use the training split. Scatter plots use a deterministic sample of 240 observations per scenario, without replacement.')}</p>}
+        {area === 'regression' && <MlPlayground />}
+        {area === 'classification' && <MlClassification en={en} />}
+      </div>
+      <section class="demo-card ml-visuals" data-visuals hidden aria-labelledby={`ml-visual-title-${area}`}>
+        <h4 id={`ml-visual-title-${area}`}>{l('Visualizações exportadas', 'Exported visualizations')}</h4>
+        {area === 'classification' && <p>{l('O limiar altera a avaliação descritiva do holdout abaixo. Isso não equivale a escolher um limiar validado em dados independentes.', 'The threshold changes the descriptive holdout evaluation below. This does not select a threshold validated on independent data.')}</p>}
+        <div class="ml-fields">
+          {area === 'exploration' && <>
+            <label>{l('Experimento', 'Experiment')}<select data-experiment><option value="regression">{areas.regression}</option><option value="classification">{areas.classification}</option></select></label>
+            <label>{l('Cenário', 'Scenario')}<select data-eda-scenario>{SCENARIOS.map(id => <option value={id}>{label(en, id)}</option>)}</select></label>
+          </>}
+          <label>{l('Gráfico', 'Chart')}<select data-chart>{graphics[area].map(([id, pt, english]) => <option value={id}>{l(pt, english)}</option>)}</select></label>
+          {area === 'exploration' && <>
+            <label data-attribute-control>{l('Atributo', 'Feature')}<select data-attribute>{ATTRIBUTES.map(id => <option value={id}>{label(en, id)}</option>)}</select></label>
+            <label data-feature-control hidden>{l('Comparar o IMC com', 'Compare BMI with')}<select data-feature><option value="peso">{label(en, 'peso')}</option><option value="altura">{label(en, 'altura')}</option></select></label>
+            {['x', 'y'].map(axis => <label data-axis-control hidden>{l('Eixo ', 'Axis ')}{axis.toUpperCase()}<select data-axis={axis}>
+              {ATTRIBUTES.map((id, index) => <option value={id} selected={index === (axis === 'x' ? 1 : 3)}>{label(en, id)}</option>)}
+              <option value="target">{l('Variável-alvo', 'Target')}</option>
+            </select></label>)}
+          </>}
+          {area === 'regression' && <label data-fold-control hidden>{l('Métrica por fold', 'Metric by fold')}<select data-fold><option value="r2">R²</option><option value="mae">MAE</option><option value="rmse">RMSE</option></select></label>}
+        </div>
+        <p data-load-status role="status"></p>
+        <button type="button" class="button button--secondary" data-retry hidden>{l('Tentar novamente', 'Try again')}</button>
+        <p data-threshold-metrics class="ml-threshold-metrics" hidden></p>
+        {area === 'regression' && <dl class="ml-metric-cards" data-regression-metrics hidden></dl>}
+        {area === 'classification' && <details><summary>{l('Como ler as métricas do teste', 'How to read the holdout metrics')}</summary><dl class="ml-glossary-list">
+          {glossary.slice(22).map(([pt, english, explanation, translation]) => <div><dt>{l(pt, english)}</dt><dd>{l(explanation, translation)}</dd></div>)}
+        </dl><p>{l('Neste contrato, precisão, recall, especificidade e F1 usam zero quando o denominador é zero. ROC-AUC, AP e Brier são independentes do limiar.', 'In this contract, precision, recall, specificity and F1 use zero when the denominator is zero. ROC-AUC, AP and Brier are threshold-independent.')}</p></details>}
+        <div class="ml-chart-grid" data-charts></div>
+      </section>
+    </section>
+  ))}
+  <details class="ml-glossary"><summary>{l('Glossário do laboratório', 'Lab glossary')}</summary>
+    <dl class="ml-glossary-list">{glossary.map(([pt, english, explanation, translation]) => <div><dt>{l(pt, english)}</dt><dd>{l(explanation, translation)}</dd></div>)}</dl>
+  </details>
+</section>
+
+<script>
+  import { initializeLab } from './client/ml-lab';
+  initializeLab();
+</script>

@@ -1,0 +1,101 @@
+.ml-lab, .ml-panel, .ml-area-content, .ml-visuals, .ml-chart-grid > *, .ml-fields > * { min-inline-size: 0; }
+.ml-lab [hidden] { display: none !important; }
+.ml-lab .ml-panel, .ml-lab .ml-official, .ml-lab .ml-visuals { margin-block-start: 1rem; }
+.ml-lab .ml-panel > h3, .ml-orientation h3 { margin-block-end: 0.65rem; font-size: clamp(1.25rem, 3vw, 1.45rem); font-weight: 720; }
+.ml-orientation { max-inline-size: 75ch; margin-block: 1.35rem; }
+.ml-orientation p { margin-block: 0.7rem; color: var(--muted); }
+.ml-orientation .ml-notice { color: var(--ink); }
+.ml-area-intro { color: var(--muted); max-inline-size: 75ch; }
+.ml-scenarios, .ml-glossary-list, .ml-result-facts, .ml-confusion-cells, .ml-metric-cards { display: grid; gap: 0.65rem; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); }
+.ml-scenarios > div, .ml-result-facts > div, .ml-confusion-cells > div, .ml-metric-cards > div { min-inline-size: 0; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 0.6rem; }
+.ml-lab dt { font-weight: 690; }
+.ml-lab dd { margin: 0; overflow-wrap: anywhere; }
+.ml-glossary { margin-block: 1rem; border-block-start: 1px solid var(--line); }
+.ml-glossary-list { margin-block: 0.65rem; }
+.ml-glossary-list dd { color: var(--muted); }
+.ml-lab :is(.ml-visuals, .ml-class-form, .ml-chart-grid > section) > h4 { margin-block-end: 0.75rem; font-weight: 690; }
+.ml-lab .ml-panel p { margin-block: 0.75rem; overflow-wrap: anywhere; }
+.ml-lab .ml-panel .ml-form, .ml-lab .ml-panel .ml-metrics { margin-block: 0.75rem; }
+.ml-facts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block: 1rem; }
+.ml-facts > * { padding: 0.45rem 0.65rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
+.ml-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; border-block-end: 1px solid var(--control-line); margin-block: 1rem; padding-block-end: 0.35rem; }
+.ml-tabs button {
+  min-block-size: 2.75rem; padding: 0.5rem clamp(0.4rem, 1.5vw, 1rem);
+  border: 1px solid var(--control-line); border-radius: var(--radius-control); font-weight: 650; background: var(--surface);
+}
+.ml-tabs button[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.ml-tabs [data-tab="classification"]:not([aria-selected="true"]) { border-block-end: 3px solid var(--python-line); }
+.ml-lab .ml-fields { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.ml-lab .ml-fields label, .ml-threshold label { display: grid; gap: 0.25rem; align-content: end; }
+.ml-lab :is(select, input:not([type="range"])) {
+  min-inline-size: 0; inline-size: 100%; min-block-size: 2.75rem; padding: 0.5rem;
+  border: 1px solid var(--control-line); border-radius: var(--radius-control); color: var(--ink); background: var(--page);
+}
+.ml-lab [aria-invalid="true"] { border-width: 2px; border-color: var(--python-line); }
+.ml-threshold { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-block: 0.75rem; }
+.ml-threshold input[type="range"] { inline-size: 100%; min-block-size: 2.75rem; accent-color: var(--accent); }
+.ml-notice { border-inline-start: 3px solid var(--python-line); padding: 0.75rem; background: var(--python-surface); color: var(--python-ink); }
+.ml-threshold-metrics { padding: 0.75rem; background: var(--page); border-radius: var(--radius-control); }
+.ml-probability { position: relative; height: 1rem; border-radius: 0.35rem; background: var(--page); border: 1px solid var(--control-line); }
+.ml-probability span { display: block; height: 100%; width: var(--score, 0%); background: var(--accent); border-radius: inherit; }
+.ml-probability i { position: absolute; left: var(--threshold, 50%); inset-block: -0.25rem; width: 3px; transform: translateX(-50%); background: var(--page); box-shadow: 0 0 0 1px var(--ink); }
+.ml-form-title { font-weight: 650; }
+.ml-result { margin-block: 1rem; padding: 0.75rem; border-inline-start: 3px solid var(--accent); border-radius: var(--radius-control); background: var(--page); }
+.ml-result h5 { font-weight: 690; }
+.ml-lab .ml-result .ml-result-number { margin-block: 0.15rem 0.75rem; color: var(--accent); font: 720 clamp(1.8rem,6vw,2.5rem)/1.2 var(--font-mono); overflow-wrap: anywhere; }
+.ml-probability-scale { display: flex; justify-content: space-between; gap: 0.4rem; margin-block-start: 0.65rem; color: var(--muted); font-size: 0.88rem; }
+.ml-sr-feedback { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ml-confusion-cells { grid-template-columns: repeat(2,minmax(0,1fr)); margin-block: 0.6rem; }
+.ml-confusion-cells > div[data-correct="true"] { border-inline-start: 3px solid var(--availability-ink); }
+.ml-confusion-cells > div[data-correct="false"] { border-inline-start: 3px solid #c75c71; }
+.ml-confusion-cells dd:first-of-type, .ml-metric-cards dd:first-of-type { font-family: var(--font-mono); font-weight: 700; }
+.ml-confusion-cells dd:last-child, .ml-metric-cards dd:last-child { font-size: 0.86rem; color: var(--muted); }
+.ml-metric-cards { margin-block: 0.7rem; }
+.ml-diverging > div { padding-block: 0.4rem; }
+.ml-diverging-plot { --value-width: 4.75rem; }
+.ml-diverging-plot > .ml-correlation-scale { padding-inline-end: calc(var(--value-width) + 0.45rem); }
+.ml-diverging dd { display: grid; grid-template-columns: minmax(0,1fr) var(--value-width); gap: 0.45rem; align-items: center; font: 0.85rem var(--font-mono); white-space: nowrap; }
+.ml-diverging-track { position: relative; block-size: 0.75rem; border-radius: 0.25rem; background: var(--surface); }
+.ml-diverging-track::after { position: absolute; inset-inline-start: calc(50% - 0.5px); inset-block: 0; inline-size: 1px; background: var(--control-line); content: ''; }
+.ml-diverging-track i { position: absolute; inline-size: var(--bar-size,0%); inset-block: 0.12rem; background: var(--accent); inset-inline-start: 50%; }
+.ml-diverging-track i[data-direction="negative"] { inset-inline: auto 50%; background: var(--python-ink); }
+.ml-correlation-scale { display: flex; justify-content: space-between; gap: 0.35rem; flex-wrap: wrap; color: var(--muted); font-size: 0.85rem; }
+.ml-correlation-scale span:last-child { text-align: end; }
+.ml-chart-guide { color: var(--muted); }
+.ml-table-hint { font-size: 0.85rem; color: var(--muted); }
+.ml-chart-legend .ml-square-key::before { inline-size: 0.65em !important; block-size: 0.65em; background: var(--series); border: 0 !important; }
+.ml-chart-grid:has(> :nth-child(2)) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 0.75rem; }
+.ml-chart-grid > section { border: 1px solid var(--line); padding: clamp(0.55rem, 1.5vw, 1rem); border-radius: var(--radius-card); background: var(--page); }
+.ml-chart-grid h4 { color: var(--ink); }
+.ml-chart-grid figure { margin: 0; }
+.ml-chart-svg { display: block; inline-size: 100%; block-size: auto; max-inline-size: 52rem; margin-inline: auto; overflow: visible; }
+.ml-chart-svg text { fill: var(--ink); font: 13px var(--font-mono); }
+.ml-chart-svg .ml-axis { stroke: var(--control-line); }
+.ml-chart-svg .ml-gridline { stroke: var(--line); }
+.ml-chart-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; margin-block-end: 0.65rem; font-size: 0.87rem; }
+.ml-series-0 { --series: var(--accent); }
+.ml-series-1 { --series: var(--python-ink); }
+.ml-series-2 { --series: var(--availability-ink); }
+.ml-series-3 { --series: var(--ink); }
+.ml-reference { --series: var(--muted); }
+.ml-chart-legend span[class]::before { content: ''; display: inline-block; inline-size: 1.25em; margin-inline-end: 0.35em; border-block-start: 3px solid var(--series); vertical-align: middle; }
+.ml-chart-legend .ml-series-1::before, .ml-chart-legend .ml-reference::before { border-block-start-style: dashed !important; }
+.ml-chart-svg :is(circle, rect) { fill: var(--series); opacity: 0.78; }
+.ml-chart-svg polyline { stroke: var(--series); stroke-width: 2.5; }
+.ml-chart-svg .ml-series-1 polyline { stroke-dasharray: 8 3; }
+.ml-chart-svg .ml-reference polyline { stroke-dasharray: 3 4; }
+.ml-chart-svg .ml-threshold-line { stroke: var(--python-ink); stroke-width: 2; stroke-dasharray: 5 3; }
+.ml-chart-grid [data-correlation="positive"] { background: color-mix(in srgb, var(--accent) var(--strength), var(--surface)); }
+.ml-chart-grid [data-correlation="negative"] { background: color-mix(in srgb, var(--python-line) var(--strength), var(--surface)); }
+.ml-lab summary { cursor: pointer; font-weight: 650; min-block-size: 2.75rem; align-content: center; }
+@media (min-width: 75rem) {
+  .ml-panel[role="tabpanel"]:not([data-area="exploration"]) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 1rem; align-items: start;
+  }
+  .ml-panel[role="tabpanel"] > h3, .ml-panel[role="tabpanel"] > .ml-area-intro { grid-column: 1 / -1; }
+}
+@media (max-width: 28rem) {
+  .ml-tabs button { font-size: 0.87rem; }
+  .ml-threshold { grid-template-columns: minmax(0, 1fr); }
+  .ml-chart-svg text { font-size: 17px; }
+}

@@ -1,0 +1,12 @@
+---
+import ProjectCase from '../../../components/projects/ProjectCase.astro';
+import TasksPlayground from '../../../components/playgrounds/TasksPlayground.astro';
+import { projects } from '../../../content/projects';
+
+const project = projects.find(({ slug }) => slug === 'tasks-flask-crud');
+if (!project) throw new Error('Missing Tasks Flask CRUD project');
+---
+
+<ProjectCase project={project}>
+  <TasksPlayground slot="playground" />
+</ProjectCase>

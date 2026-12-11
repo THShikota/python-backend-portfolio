@@ -1,0 +1,43 @@
+---
+import { translator } from "../../lib/locale";
+const t = translator(Astro.url.pathname);
+import { localCheckLabels } from '../../lib/demos/tasks';
+---
+
+<article class="demo-card" data-tests aria-labelledby="test-title">
+  <h3 id="test-title">{t("Testes e qualidade de software")}</h3>
+  <p>{t("O botão executa testes da simulação local em TypeScript. Cada caso usa uma lista de tarefas independente.")}</p>
+  <ul class="test-list" role="list">
+    {localCheckLabels.map((label) => (
+      <li><span>{t(label)}</span><strong data-test-result>{t("Aguardando")}</strong></li>
+    ))}
+  </ul>
+  <button type="button" class="button button--primary" disabled>{t("Executar testes")}</button>
+  <p class="feedback" role="status" data-test-status></p>
+</article>
+
+<script>
+  import { runLocalChecks } from '../../lib/demos/tasks';
+  const panel = document.querySelector('[data-tests]');
+  const button = panel?.querySelector('button');
+  const output = panel?.querySelector('[data-test-status]');
+  const rows = panel?.querySelectorAll<HTMLElement>('[data-test-result]');
+
+  if (button && output && rows) {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      const results = runLocalChecks();
+      results.forEach(({ passed }, index) => {
+        const row = rows[index];
+        if (row) {
+          row.textContent = passed ? (document.documentElement.lang === "en" ? "Passed" : 'Passou') : (document.documentElement.lang === "en" ? "Failed" : 'Falhou');
+          row.dataset.state = passed ? 'passed' : 'failed';
+        }
+      });
+      const passed = results.filter(result => result.passed).length;
+      output.textContent = document.documentElement.lang === 'en'
+        ? `${passed} of ${results.length} local tests passed.`
+        : `${passed} de ${results.length} testes locais passaram.`;
+    });
+  }
+</script>

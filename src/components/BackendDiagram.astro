@@ -1,0 +1,55 @@
+---
+import { translator } from "../lib/locale";
+const t = translator(Astro.url.pathname);
+const steps = [
+  { label: t("Requisição HTTP"), detail: t("do cliente"), path: 'M4 12h15m-5-5 5 5-5 5' },
+  { label: 'API', detail: t("recebe a requisição"), path: 'M4 7h16M4 12h16M4 17h16m-4-13 4 3-4 3' },
+  { label: 'Python', detail: t("processa a operação"), path: 'M8 7 3 12l5 5m8-10 5 5-5 5m-2-13-4 16' },
+  { label: t("Banco de dados"), detail: t("quando necessário"), path: 'M5 6c0-4 14-4 14 0S5 10 5 6Zm0 0v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0' },
+  { label: t("Resposta JSON"), detail: t('ao cliente'), path: 'M9 4H7v5l-3 3 3 3v5h2m6-16h2v5l3 3-3 3v5h-2' },
+];
+---
+
+<figure class="hero-diagram" data-backend-diagram>
+  <figcaption class="diagram-heading">
+    <span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 6 6 6-6 6m8 0h6" />
+      </svg>
+      {t('Fluxo Backend conceitual')}
+    </span>
+    <button type="button" data-animation-control hidden>{t("Pausar fluxo")}</button>
+  </figcaption>
+  <ol class="backend-steps" role="list">
+    {steps.map(({ label, detail, path }, index) => (
+      <li class:list={['backend-step', { 'backend-step--python': index === 2 }]} style={`--step: ${index}`}>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d={path} />
+        </svg>
+        <div><strong>{label}</strong><span>{detail}</span></div>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<script>
+  const diagram = document.querySelector<HTMLElement>('[data-backend-diagram]');
+  const control = diagram?.querySelector<HTMLButtonElement>('[data-animation-control]');
+
+  if (diagram && control) {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
+    const synchronize = () => {
+      control.hidden = preference.matches;
+      diagram.toggleAttribute('data-motion', !preference.matches);
+      diagram.toggleAttribute('data-paused', paused);
+      control.textContent = paused ? (document.documentElement.lang === "en" ? "Resume flow" : 'Retomar fluxo') : (document.documentElement.lang === "en" ? "Pause flow" : 'Pausar fluxo');
+    };
+    control.addEventListener('click', () => {
+      paused = !paused;
+      synchronize();
+    });
+    preference.addEventListener('change', synchronize);
+    synchronize();
+  }
+</script>

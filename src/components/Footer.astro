@@ -1,0 +1,23 @@
+---
+import { translator, localizeContent } from "../lib/locale";
+const t = translator(Astro.url.pathname);
+import Container from './ui/Container.astro';
+import { profile as original_profile } from '../content/portfolio';
+
+const profile = localizeContent(original_profile, Astro.url.pathname);
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <Container class="footer-inner">
+    <div class="footer-identity">
+      <span class="brand-mark" aria-hidden="true">{profile.initials}</span>
+      <div><p>© {year} {profile.name}</p><p>{profile.role}</p></div>
+    </div>
+    <nav class="footer-links" aria-label={t("Links do rodapé")}>
+      <a href={profile.github}>GitHub</a>
+      <a href={profile.linkedin}>LinkedIn</a>
+      <a href="#topo">{t("Voltar ao topo")}</a>
+    </nav>
+  </Container>
+</footer>
