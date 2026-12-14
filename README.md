@@ -2,6 +2,8 @@
 
 Portfólio profissional bilíngue em PT-BR e inglês, com estudos educacionais de Python, APIs REST, bancos de dados e machine learning. O site reúne trajetória profissional, formação e contato. Temas claro e escuro acompanham a preferência do sistema e permitem escolha manual.
 
+[Acesse o portfólio](https://tiagoshikota.vercel.app/)
+
 ## Arquitetura e demonstrações
 
 Astro gera dez páginas estáticas. TypeScript e Tailwind CSS organizam componentes, estilos e conteúdo. O site inclui os estudos de caso Flask Calculator, Tasks Flask CRUD, Scikit-learn Model e Duelo Python. As versões iniciais foram desenvolvidas acompanhando aulas da Rocketseat. Os estudos descrevem as evoluções posteriores.
