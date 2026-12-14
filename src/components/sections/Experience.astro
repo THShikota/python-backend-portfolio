@@ -28,7 +28,13 @@ const formatMonth = (date: string) => month.format(new Date(`${date}-01T00:00:00
           <article class="content-card timeline-card">
             <div class="timeline-meta">
               <p class="timeline-company">{company}</p>
-              <p class="timeline-date"><time datetime={start}>{formatMonth(start)}</time> {t('a')} <time datetime={end}>{formatMonth(end)}</time></p>
+              <p class="timeline-date">
+                {end ? (
+                  <><time datetime={start}>{formatMonth(start)}</time> {t('a')} <time datetime={end}>{formatMonth(end)}</time></>
+                ) : (
+                  <><time datetime={start}>{formatMonth(start).replace(/^./u, (initial) => initial.toLocaleUpperCase(profile.language))}</time> {t('até o momento')}</>
+                )}
+              </p>
             </div>
             <div class="timeline-body">
               <h3>{role}</h3>

@@ -2,7 +2,7 @@ interface Experience {
   company: string;
   role: string;
   start: string;
-  end: string;
+  end?: string;
   summary: string;
   responsibilities: readonly string[];
   description?: string;
@@ -10,6 +10,19 @@ interface Experience {
 }
 
 export const experiences: readonly Experience[] = [
+  {
+    company: 'Atuação independente', role: 'Desenvolvedor Backend Python',
+    start: '2025-08',
+    summary: 'Atuação independente no desenvolvimento de soluções de software voltadas a necessidades de negócio, com foco em aplicações backend, APIs REST, implementação de regras de negócio e qualidade de código.',
+    responsibilities: [
+      'Desenvolvimento de aplicações backend e APIs REST utilizando Python.',
+      'Implementação de regras de negócio, validação de dados e tratamento de erros.',
+      'Aplicação de princípios de programação orientada a objetos e boas práticas de desenvolvimento.',
+      'Implementação de testes automatizados e integração contínua.',
+      'Documentação técnica, publicação e evolução de projetos.',
+    ],
+    technologies: ['Python', 'Flask', 'SQL', 'Git', 'GitHub Actions', 'Pytest', 'REST APIs'],
+  },
   {
     company: 'Sonner Sistemas', role: 'Analista de Suporte',
     start: '2023-10', end: '2025-07',
